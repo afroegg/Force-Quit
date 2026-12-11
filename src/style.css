@@ -137,3 +137,10 @@ button{font:inherit;color:inherit;cursor:pointer}
 #hc{margin-left:auto;min-width:58px;justify-content:center}
 #hc.on{background:#ff2fb3}
 @media(max-width:640px){#bar{gap:5px;padding:5px}#hg span,#hs{display:none}#hg{min-width:56px}.cell{padding:0 6px;font-size:20px}#hw{min-width:0;flex:1}#hc{min-width:40px;margin-left:0}#bar button{padding:0 4px;font-size:13px;flex:none}}
+#desk.corner{cursor:nwse-resize}
+.fl{overflow:hidden}
+.rz{position:absolute;right:0;bottom:0;width:24px;height:24px;background:repeating-linear-gradient(-45deg,var(--k) 0 3px,var(--w) 3px 7px);clip-path:polygon(100% 0,100% 100%,0 100%)}
+.squeezed .rz{background:#8f86a3}
+.mini{box-shadow:none;outline:3px dashed var(--k);outline-offset:-3px}.mini .fl,.mini .rz{display:none}
+.mini .tb{background:linear-gradient(90deg,#1447ff var(--mz,100%),var(--k) var(--mz,100%));border:3px solid var(--k)}
+#ents>.gone{display:none}

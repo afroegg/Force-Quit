@@ -9,9 +9,9 @@ function load(i){
   $('#wall').innerHTML=`<b>${(L.n+' ').repeat(4)}</b>`.repeat(3);
   world.textContent='';wins=[];doors=[];ens=[];items=[];buls=[];debs=[];fx=[];grab=null;exit=null;auto=null;autoT=i===TI?2.5:6;bossSpawn=false;stop=0;shake=0;fire=tap=false;spent.clear();autoMv=false;
   for(const [id,t,x,y,w,h,f,fl='',bk=[]] of L.w){
-    const d=el('win'+(fl.includes('p')?' pin':''),`<div class="tb">${t}<i></i><i></i></div><div class="fl ${f}"><canvas width="${w}" height="${h}"></canvas>${bk.map(b=>`<div class="bk ${b[4]}" style="left:${b[0]}px;top:${b[1]}px;width:${b[2]}px;height:${b[3]}px"></div>`).join('')}</div>`,world);
+    const d=el('win'+(fl.includes('p')?' pin':''),`<div class="tb">${t}<i></i><i></i></div><div class="fl ${f}"><canvas width="${Math.ceil(w*1.3)}" height="${Math.ceil(h*1.3)}"></canvas>${bk.map(b=>`<div class="bk ${b[4]}" style="left:${b[0]}px;top:${b[1]}px;width:${b[2]}px;height:${b[3]}px"></div>`).join('')}</div>${fl.includes('p')?'':'<div class="rz"></div>'}`,world);
     d.style.width=w+'px';d.style.height=h+TB+'px';
-    wins.push({id,x,y,w,h,pin:fl.includes('p'),host:fl.includes('a'),bk,d,g:d.querySelector('canvas').getContext('2d')});
+    wins.push({id,x,y,w,h,w0:w,h0:h,pin:fl.includes('p'),host:fl.includes('a'),bk,d,g:d.querySelector('canvas').getContext('2d')});
   }
   ents=el('','',world);ents.id='ents';
   for(const [k,w,x,y] of L.e)addE(k,win(w),win(w).x+x,win(w).y+y);

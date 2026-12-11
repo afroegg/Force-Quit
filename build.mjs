@@ -1,6 +1,6 @@
 // Joins src/ into the one-file game, index.html. Run: node build.mjs
 import fs from 'node:fs';
-export const ORDER=['setup','levels','tutorial','things','save','cheats','state','windows','pathfinding','combat','update','coach','screens','input','sound','loop'];
+export const ORDER=['setup','levels','tutorial','things','save','cheats','state','windows','tricks','pathfinding','combat','update','coach','screens','input','sound','loop'];
 const read=f=>fs.readFileSync(new URL('src/'+f,import.meta.url),'utf8').replace(/\r\n/g,'\n');
 export function build(){
   const css=read('font.css')+read('style.css'),js='{\n'+ORDER.map(n=>read(`js/${n}.js`)).join('')+'}\n';

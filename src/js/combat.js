@@ -10,8 +10,8 @@ function guts(e,n){for(let i=0;i<n&&debs.length<130;i++){const q=rnd()*6.28,v=16
 function stain(w,x,y,a,big,mark=true){const g=w.g;g.fillStyle=LV[li].c[3];for(let i=0;i<(big?60:26);i++){const q=a+(rnd()-.5)*1.6,r=rnd()*rnd()*(big?170:105),s=4+(rnd()*4|0)*4;g.globalAlpha=.85;g.fillRect(((x-w.x+cos(q)*r)/4|0)*4,((y-w.y+sin(q)*r)/4|0)*4,s,s)}g.globalAlpha=1;if(!mark)return;
   g.save();g.translate(x-w.x,y-w.y);g.rotate(a+.4);g.fillStyle='#fffdf6';g.strokeStyle='#14101c';g.lineWidth=3;g.fillRect(-16,-13,32,26);g.strokeRect(-16,-13,32,26);g.beginPath();g.moveTo(-8,-6);g.lineTo(8,6);g.moveTo(8,-6);g.lineTo(-8,6);g.stroke();g.restore()}
 function kill(e,how,a){const i=ens.indexOf(e);if(i<0)return;ens.splice(i,1);e.d.remove();
-  run.chain++;run.ct=2.6;run.best=max(run.best,run.chain);run.kills++;done.kill=1;if(how!=='quiet')run.used.add(how);if(how==='slam')run.slams++;
-  const p=(EN[e.k].pts+(how==='slam'?400:how==='execute'?300:0))*run.chain;run.score+=p;me.grip=min(100,me.grip+20);
+  run.chain++;run.ct=2.6;run.best=max(run.best,run.chain);run.kills++;done.kill=1;if(how!=='quiet')run.used.add(how);if(how==='slam'||how==='squeeze')run.slams++;
+  const p=(EN[e.k].pts+(how==='slam'||how==='squeeze'?400:how==='execute'?300:0))*run.chain;run.score+=p;me.grip=min(100,me.grip+20);
   fly(e.x,e.y-20,`+${p}`);const bs=EN[e.k].boss;shards(e,a,bs?30:8);if(bs)guts(e,24);stain(e.w,e.x,e.y,a,bs);sfx('kill');shake=max(shake,bs?22:7);stop=bs?.25:.045;
   if(e.k==='fork'&&!['execute','slam','quiet'].includes(how)){fly(e.x,e.y,'Split');for(const s of [-1,1]){const n=addE('popup',e.w,e.x-sin(a)*s*20,e.y+cos(a)*s*20);tuck(n,13);n.s='hot';n.cd=.7;knock(n,.7,true);run.total++}}
   if(e.k==='toast'&&how!=='quiet')addI(rnd()<.25?'auto':'send',e.w,e.x,e.y,Math.ceil((6+(rnd()*4|0))*(cur()==='cross'?1.5:1)));else if(e.k==='popup'&&rnd()<.16)addI(rnd()<.5?'del':'cut',e.w,e.x,e.y);
@@ -44,7 +44,7 @@ function exTick(dt){const x=me.ex,e=x.e;if(st!=='play'||!ens.includes(e)){me.ex=
   for(const s of [-1,1]){const d=el('e down '+e.k),b=e.d.children[0].cloneNode(true);b.style.clipPath=s<0?'inset(-8px -8px 50% -8px)':'inset(50% -8px -8px -8px)';d.append(b);fx.push({d,t:.5,x:e.x,y:e.y,vx:-sin(a)*s*130,vy:cos(a)*s*130})}
   kill(e,'execute',a);stop=.11;shake=max(shake,16)}
 function rooms(w){const s=new Set([w]);for(const c of s)for(const d of doors){if(d.a===c)s.add(d.b);if(d.b===c)s.add(d.a)}return s} // every window you can walk to from w
-function use(){if(st!=='play'&&st!=='clear'||me.ex)return;let b=null,bd=44;for(const i of items){const l=hypot(i.x-me.x,i.y-me.y);if(!i.vx&&!i.vy&&l<bd){b=i;bd=l}}
+function use(){if(st!=='play'&&st!=='clear'||me.ex)return;let b=null,bd=44;for(const i of items){if(i.w.mz>0)continue;const l=hypot(i.x-me.x,i.y-me.y);if(!i.vx&&!i.vy&&l<bd){b=i;bd=l}}
   const drop=me.wp!=='click'?[me.wp,me.am]:null;
   if(b){items.splice(items.indexOf(b),1);b.d.remove();if(drop&&!(WP[drop[0]].gun&&!drop[1]))addI(drop[0],me.w,me.x,me.y,drop[1]);give(b.k,b.am);sfx('pick');done.pick=1}
   else if(drop){const i=addI(drop[0],me.w,me.x,me.y,drop[1]);i.vx=cos(me.a)*720;i.vy=sin(me.a)*720;i.t=.55;give('click');sfx('swing')}

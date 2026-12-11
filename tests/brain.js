@@ -27,7 +27,7 @@ function planDrag(s,A,goals,S=10){
     if(t&&!avoid.has(A.id+key(Math.round(x/40),Math.round(y/40)))){const pts=[[x+t[0]*12,y+t[1]*12]];for(let c=key(a,b);c;c=seen.get(c)){const[p,r]=c.split(',').map(Number);pts.push([ax+p*S,ay+r*S])}pts.reverse();return{pts,cost:q.length&&pts.length*S,at:A.id+key(Math.round(x/40),Math.round(y/40))}}
     for(const[dx,dy]of[[1,0],[-1,0],[0,1],[0,-1]]){const n=a+dx,m=b+dy;if(n<x0||n>x1||m<y0||m>y1||seen.has(key(n,m))||!free(ax+n*S,ay+m*S))continue;seen.set(key(n,m),key(a,b));q.push([n,m])}}
   return null}
-const bar=(s,x,y,p=6)=>!s.doors.some(d=>x>=d.x0-2&&x<=d.x1+2&&y>=d.y0-2&&y<=d.y1+2)&&!s.ens.some(e=>hypot(e.x-x,e.y-y)<RAD[e.k]+9)&&s.wins.some(w=>x>=w.x-p&&x<=w.x+w.w+p&&y>=w.y-TB-p&&y<=w.y+p);
+const bar=(s,x,y,p=6)=>!!F().cornerAt(x,y,p)||!s.doors.some(d=>x>=d.x0-2&&x<=d.x1+2&&y>=d.y0-2&&y<=d.y1+2)&&!s.ens.some(e=>hypot(e.x-x,e.y-y)<RAD[e.k]+9)&&s.wins.some(w=>x>=w.x-p&&x<=w.x+w.w+p&&y>=w.y-TB-p&&y<=w.y+p);
 // an aim point in the wanted direction that is not on a title bar (a click there would drag)
 function aimAt(s,tx,ty){const a=atan2(ty-s.me.y,tx-s.me.x),l=hypot(tx-s.me.x,ty-s.me.y);for(const d of[l,60,45,90,30,130,200,20])if(d>=12){const x=s.me.x+cos(a)*d,y=s.me.y+sin(a)*d;if(x>4&&y>4&&x<1276&&y<756&&!bar(s,x,y,5))return[x,y]}return null}
 function steer(s,wp,opt){ // try nine directions, simulate 0.5 s, keep the safest one that also makes progress

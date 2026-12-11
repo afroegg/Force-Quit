@@ -1,9 +1,9 @@
 # Force Quit
 
 A fast, one-hit-kill browser game. You are a mouse cursor. The rooms are desktop windows, and you can
-drag them around in the middle of a fight. A nine-step tutorial, fifteen levels, two bosses.
+drag them around in the middle of a fight. An eleven-step tutorial, fifteen levels, two bosses.
 
-The whole game is one file, `index.html`. No build step, no libraries, no image or sound files.
+The finished game is one file, `index.html`: no libraries, no image or sound files. It is built from `src/`.
 
 ## Play
 
@@ -17,6 +17,8 @@ Open `index.html` in a browser (Edge, Chrome, Firefox or Safari).
 | Execute a downed enemy | F, or a bare click on it | The "Execute" button |
 | Executions on or off | G, or the menu | The menu |
 | Move a window | Drag its title bar, or hold Space over it | Drag its title bar |
+| Resize a window | Drag its bottom-right corner | Drag its bottom-right corner |
+| Minimize a window | Double-click its title bar, or Q over it | Double-tap its title bar |
 | Restart | R (or click after you die) | Tap after you die |
 | Pause | Esc or P | Menu |
 | Mute | M | Sound |
@@ -26,6 +28,8 @@ for the rest of the level. Linking makes you let go of the window.
 
 - **Slam** (a fast link): a popup right at the edge closes if the slam is very fast, and popups nearby fall over. Tougher enemies are only stunned, and only right at the edge.
 - **Jiggle** a window: stuns everyone inside. It never kills, and costs a lot of grip.
+- **Resize** a window: stretch it (up to 130%) to reach another, or shrink it (to 60%). Shut fast, the wall closes popups it catches and stuns tougher enemies. Once per window.
+- **Minimize** a window: for 4 seconds nothing inside moves, and nothing gets in or out. Costs 25 grip, once per window.
 - **Bosses** ignore slams and jiggles. Use bullets, swings or throws.
 - **Captchas** block bullets and swings from the front. Throw something, or get behind.
 - **Chain mail** splits in two unless you execute it or slam it.
@@ -41,7 +45,8 @@ link for IBM Plex Sans; without it the game uses the system font.
 
 ## Change how it feels
 
-All of these are in the script in `index.html`. Search for the text in the last column.
+Edit the files in `src/`, then run `node build.mjs` to rebuild `index.html`. Do not edit `index.html` itself.
+Search `src/js/` for the text in the last column.
 
 | Setting | Value | If it feels wrong | Where |
 |---|---|---|---|
@@ -53,9 +58,10 @@ All of these are in the script in `index.html`. Search for the text in the last 
 | How close a slam kills | 36 px | Lower it if slams dominate | `close:36` |
 | Time on the floor | 4.5 s, stunned 3.5 s, jiggled 3 s | Raise it for an easier game | `DOWN=` |
 | Grip cost | 0.07 per px (Hand cursor 0.035) | Raise it if players never fight by hand | `.035:.07` |
+| Resize limits, minimize time and cost | 60% to 130%, 4 s, 25 grip | | `SIZE=` |
 | Chain window | 2.6 s | Lower it if everyone gets A+ | `run.ct=2.6` |
 
-Levels are in `LV`, the tutorial in `TUT`, weapons in `WP`, enemies in `EN` and cursors in `CU`, near the top of the script.
+Levels are in `levels.js`, the tutorial in `tutorial.js`, and weapons, enemies and cursors in `things.js`.
 
 ## Tests
 
@@ -63,7 +69,7 @@ You need Node 22 or newer and Edge or Chrome. Nothing to install. The tests run 
 
 ```
 node --test tests/levels.mjs    level data: overlaps, walls, counts (instant)
-node --test tests/rules.mjs     the rules, with real mouse, keyboard and touch input (6 minutes)
+node --test tests/rules.mjs     the rules, with real mouse, keyboard and touch input (10 minutes)
 node tests/bot.mjs 5            a bot plays every level 5 times (3 minutes)
 node tests/slamonly.mjs         how far slams alone get you
 node tests/perf.mjs             frame rate; run it with nothing else going on

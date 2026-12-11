@@ -1,23 +1,23 @@
 // ---------- update ----------
 function pdrag(dt){
   if(!grab)return;const w=grab.w;if(me.grip<=0){grab=null;fly(me.x,me.y-26,'Lost grip');return}
-  let dx=mx-grab.ox-w.x,dy=my-grab.oy-w.y;const l=hypot(dx,dy),mxs=1500*dt;if(l>mxs){dx*=mxs/l;dy*=mxs/l}
-  const px=w.x,py=w.y,m=l>.5?moveWin(w,w.x+dx,w.y+dy,mx-grab.ox,my-grab.oy):0;me.grip=max(0,me.grip-m*(cur()==='hand'?.035:.07));
+  let dx=mx-grab.ox-w.x,dy=my-grab.oy-w.y;if(grab.sz){dx=mx-grab.ox-w.w;dy=my-grab.oy-w.h}const l=hypot(dx,dy),mxs=1500*dt;if(l>mxs){dx*=mxs/l;dy*=mxs/l}
+  const px=w.x,py=w.y,m=l>.5?grab.sz?resizeWin(w,w.w+dx,w.h+dy,mx-grab.ox,my-grab.oy):moveWin(w,w.x+dx,w.y+dy,mx-grab.ox,my-grab.oy):0;me.grip=max(0,me.grip-m*(cur()==='hand'?.035:.07));
   // speed over the last two 60 fps frames (33 ms), whatever the frame rate; pushing against something solid does not count
   const want=min(l,mxs),free=m>=want*.6;grab.h.unshift([dt,free||grab.free?want:min(m,want)]);grab.free=free;let hs=0,ht=0,n=0;while(n<grab.h.length&&ht<.032){ht+=grab.h[n][0];hs+=grab.h[n++][1]}grab.h.length=n;
-  grab.v=max(ht?hs/ht:0,grab.v*.86**(dt*60));grab.m+=m;if(grab.m>12)done.drag=1;jiggle(w,w.x-px,w.y-py,dt);if(m&&docked(w,grab.v))grab=null} // linking two windows lets go of the one you hold
+  grab.v=max(ht?hs/ht:0,grab.v*.86**(dt*60));grab.m+=m;if(grab.sz){squeezed(w,grab.v);if(m&&docked(w,0))grab=null;return}if(grab.m>12)done.drag=1;jiggle(w,w.x-px,w.y-py,dt);if(m&&docked(w,grab.v))grab=null} // linking two windows lets go of the one you hold
 function tryGrab(){for(let i=wins.length-1;i>=0;i--){const w=wins[i];if(mx>=w.x&&mx<=w.x+w.w&&my>=w.y-TB&&my<=w.y+w.h){startGrab(w);return}}}
-function startGrab(w){if(st!=='play'&&st!=='clear'||me.ex)return;if(w.pin){fly(w.x+w.w/2,w.y-6,'Pinned');sfx('dry');return}if(auto&&auto.w===w){w.d.classList.remove('warn');auto=null}grab={w,ox:mx-w.x,oy:my-w.y,v:0,free:1,h:[],m:0};sfx('pick')}
+function startGrab(w,sz=0){if(w.mz>0)return;if(st!=='play'&&st!=='clear'||me.ex)return;if(w.pin){fly(w.x+w.w/2,w.y-6,'Pinned');sfx('dry');return}if(auto&&auto.w===w){w.d.classList.remove('warn');auto=null}grab={w,sz,ox:mx-(sz?w.w:w.x),oy:my-(sz?w.h:w.y),v:0,free:1,h:[],m:0};sfx('pick')}
 const barAt=(x,y,p=4)=>doors.some(d=>x>=d.x0&&x<=d.x1&&y>=d.y0-4&&y<=d.y1+4)||ens.some(e=>hypot(e.x-x,e.y-y)<EN[e.k].rad+6)?undefined:wins.find(w=>x>=w.x-p&&x<=w.x+w.w+p&&y>=w.y-TB-p&&y<=w.y+(p>4?4:0));
 function hostile(dt){ // windows that move on their own
   if(auto){const w=auto.w;auto.t-=dt;if(auto.t>0)return;w.d.classList.remove('warn');const t=me.w;if(t===w||auto.t<-2.2){auto=null;return}
     const cx=t.x+t.w/2-w.w/2,cy=t.y+t.h/2-w.h/2,c=[[t.x-w.w,cy],[t.x+t.w,cy],[cx,t.y-TB-w.h],[cx,t.y+t.h+TB]].sort((a,b)=>hypot(a[0]-w.x,a[1]-w.y)-hypot(b[0]-w.x,b[1]-w.y))[0];
     const dx=c[0]-w.x,dy=c[1]-w.y,l=hypot(dx,dy),m=min(l,620*dt);if(l<1||doors.some(d=>(d.a===w&&d.b===t)||(d.b===w&&d.a===t))){auto=null;for(const e of ens)if(e.w===w)wake(e);return}
     autoMv=true;moveWin(w,w.x+dx/l*m,w.y+dy/l*m,c[0],c[1]);autoMv=false;for(const d of doors)if(d.fresh&&(d.a===w||d.b===w)){d.fresh=false;shake=max(shake,8);sfx('slam')}return}
-  autoT-=dt;if(autoT<=0){autoT=li===NL-1?6:7.5;const c=wins.filter(w=>w.host&&w!==me.w&&!spent.has(pkey(w,me.w))&&(!grab||grab.w!==w)&&ens.some(e=>e.w===w)&&!doors.some(d=>(d.a===w&&d.b===me.w)||(d.b===w&&d.a===me.w)));if(c.length){const w=c[rnd()*c.length|0];auto={w,t:1.1};w.d.classList.add('warn');sfx('warn')}}}
+  autoT-=dt;if(autoT<=0){autoT=li===NL-1?6:7.5;const c=wins.filter(w=>w.host&&!(w.mz>0)&&w!==me.w&&!spent.has(pkey(w,me.w))&&(!grab||grab.w!==w)&&ens.some(e=>e.w===w)&&!doors.some(d=>(d.a===w&&d.b===me.w)||(d.b===w&&d.a===me.w)));if(c.length){const w=c[rnd()*c.length|0];auto={w,t:1.1};w.d.classList.add('warn');sfx('warn')}}}
 function enemy(e,dt){
   const q=EN[e.k],dx=me.x-e.x,dy=me.y-e.y,l=hypot(dx,dy),a=atan2(dy,dx);
-  if(e.dn>0){e.dn-=dt;if(e.dn<=0){e.d.classList.remove('down','stun');e.s='hot';e.cd=.4}return}
+  if(e.w.mz>0)return;if(e.dn>0){e.dn-=dt;if(e.dn<=0){e.d.classList.remove('down','stun');e.s='hot';e.cd=.4}return}
   const live=st==='play',v=live&&l<640&&(e.s!=='idle'||l<90||abs(adiff(a,e.a))<1.05)&&los(e.x,e.y,me.x,me.y);
   if(e.s==='idle'){
     if(v){e.see+=dt;if(e.see>.24)wake(e)}else e.see=max(0,e.see-dt);
@@ -45,7 +45,7 @@ function update(dt){
       if(abs(dx)>.5&&me.x===px){for(const o of [4,-4,9,-9,15,-15])if(ok(me.x+sign(dx)*5,me.y+o,R)){step(me,0,sign(o)*2.6*dt*60*.7,R);break}}
       else if(abs(dy)>.5&&me.y===py){for(const o of [4,-4,9,-9,15,-15])if(ok(me.x+o,me.y+sign(dy)*5,R)){step(me,sign(o)*2.6*dt*60*.7,0,R);break}}}
     if(me.ex);else if(aim&&hypot(aim.dx,aim.dy)>10)me.a=atan2(aim.dy,aim.dx);else if(!touch)me.a=atan2(my-me.y,mx-me.x);
-    pdrag(dt);if(!grab)me.grip=min(100,me.grip+11*dt);
+    tricks(dt);pdrag(dt);if(!grab)me.grip=min(100,me.grip+11*dt);
     if(st==='play'&&!me.ex&&(fire||tap||aim&&hypot(aim.dx,aim.dy)>26)){attack();if(me.wp!=='auto'&&!aim)fire=false}tap=false;
     if(run.chain){run.ct-=dt;if(run.ct<=0){run.chain=0;hud()}}
     flowT-=dt;if(flowT<=0){flowT=.14;buildFlow()}
@@ -82,8 +82,8 @@ function view(dt){
   const near=st==='play'&&!me.ex?downed():null;for(const e of ens)e.d.classList.toggle('exable',e===near);$('#xbtn').style.display=touch&&near?'block':'none';
   for(const w of wins){w.d.classList.toggle('hold',grab?.w===w);w.d.classList.toggle('spent',!!grab&&grab.w!==w&&spent.has(pkey(grab.w,w)))}
   if(LV[li].dark){const lit=st==='clear'?null:rooms(me.w),hid=o=>lit&&!lit.has(o.w);for(const w of wins)w.d.classList.toggle('dim',hid({w}));for(const o of [...ens,...items])o.d.style.visibility=hid(o)?'hidden':''}
-  if(exit)put(exit,exit.w.x+exit.w.w/2,exit.w.y+exit.w.h/2);
-  desk.classList.toggle('grab',!!grab);desk.classList.toggle('overbar',!grab&&(st==='play'||st==='clear')&&!!barAt(mx,my));
+  for(const o of [...ens,...items])o.d.classList.toggle('gone',o.w.mz>0);if(exit)put(exit,exit.w.x+exit.w.w/2,exit.w.y+exit.w.h/2);
+  desk.classList.toggle('grab',!!grab);const free=!touch&&(st==='play'||st==='clear'),cn=grab?grab.sz:free&&!!cornerAt(mx,my);desk.classList.toggle('corner',!!cn);desk.classList.toggle('overbar',!grab&&free&&!cn&&!!barAt(mx,my));
   $('#hg i').style.transform=`scaleX(${me.grip/100})`;
 }
 function hud(){const q=WP[me.wp];$('#hw').textContent=q.n+(q.gun?' '+me.am:'');$('#hl').textContent=ens.length+' open';const c=$('#hc');c.textContent='x'+run.chain;c.classList.toggle('on',run.chain>1);$('#hs').textContent=run.score.toLocaleString('en')}

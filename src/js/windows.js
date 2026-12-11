@@ -1,7 +1,7 @@
 // ---------- geometry: walkable = window bodies + doors - blocks ----------
 function link(){
   const old=doors,same=(o,d)=>o.a===d.a&&o.b===d.b&&o.v===d.v,pair=d=>pkey(d.a,d.b);doors=[];
-  for(const a of wins)for(const b of wins){if(a===b||spent.has(pkey(a,b)))continue;
+  for(const a of wins)for(const b of wins){if(a===b||a.mz>0||b.mz>0||spent.has(pkey(a,b)))continue;
     if(abs(a.x+a.w-b.x)<1.5){const y0=max(a.y,b.y),y1=min(a.y+a.h,b.y+b.h);if(y1-y0>=52){const m=(y0+y1)/2,h=min(66,(y1-y0)/2);doors.push({a,b,v:0,x0:b.x-5,x1:b.x+5,y0:m-h,y1:m+h})}}
     if(abs(a.y+a.h-(b.y-TB))<1.5){const x0=max(a.x,b.x),x1=min(a.x+a.w,b.x+b.w);if(x1-x0>=52){const m=(x0+x1)/2,h=min(66,(x1-x0)/2);doors.push({a,b,v:1,x0:m-h,x1:m+h,y0:b.y-TB-4,y1:b.y+1})}}}
   for(const d of doors){const o=old.find(o=>same(o,d));d.fresh=!o;d.d=o?o.d:el('door','',world);d.d.style.width=d.x1-d.x0+'px';d.d.style.height=d.y1-d.y0+'px';put(d.d,d.x0,d.y0)}
@@ -10,14 +10,14 @@ function link(){
 const inW=(w,x,y,r)=>x>=w.x+r&&x<=w.x+w.w-r&&y>=w.y+r&&y<=w.y+w.h-r;
 function ok(x,y,r){
   let f=false;
-  for(const w of wins)if(inW(w,x,y,r)){for(const b of w.bk){const bx=w.x+b[0],by=w.y+b[1];if(x>bx-r&&x<bx+b[2]+r&&y>by-r&&y<by+b[3]+r)return false}f=true;break}
+  for(const w of wins)if(!(w.mz>0)&&inW(w,x,y,r)){for(const b of w.bk){const bx=w.x+b[0],by=w.y+b[1];if(x>bx-r&&x<bx+b[2]+r&&y>by-r&&y<by+b[3]+r)return false}f=true;break}
   if(f)return true;
   for(const d of doors)if(d.v?(x>=d.x0+r&&x<=d.x1-r&&y>=d.y0-r&&y<=d.y1+r):(y>=d.y0+r&&y<=d.y1-r&&x>=d.x0-r&&x<=d.x1+r))return true;
   return false;
 }
 function los(ax,ay,bx,by,r=2){const l=hypot(bx-ax,by-ay),n=Math.ceil(l/min(7,r*1.9));for(let i=1;i<n;i++)if(!ok(ax+(bx-ax)*i/n,ay+(by-ay)*i/n,r))return false;return true}
 function step(o,dx,dy,r){let m=false;if(dx&&ok(o.x+dx,o.y,r)){o.x+=dx;m=true}if(dy&&ok(o.x,o.y+dy,r)){o.y+=dy;m=true}own(o);return m}
-function own(o){if(inW(o.w,o.x,o.y,0))return;for(const w of wins)if(w!==o.w&&inW(w,o.x,o.y,0)){o.w=w;return}}
+function own(o){if(inW(o.w,o.x,o.y,0))return;for(const w of wins)if(w!==o.w&&!(w.mz>0)&&inW(w,o.x,o.y,0)){o.w=w;return}}
 function tuck(o,r){if(ok(o.x,o.y,r))return;o.x=clamp(o.x,o.w.x+r+.5,o.w.x+o.w.w-r-.5);o.y=clamp(o.y,o.w.y+r+.5,o.w.y+o.w.h-r-.5);
   for(let q=6;q<140&&!ok(o.x,o.y,r);q+=6)for(let a=0;a<6.2;a+=.4)if(inW(o.w,o.x+cos(a)*q,o.y+sin(a)*q,r)&&ok(o.x+cos(a)*q,o.y+sin(a)*q,r)){o.x+=cos(a)*q;o.y+=sin(a)*q;return}}
 function place(){for(const w of wins)put(w.d,w.x,w.y-TB)}
@@ -30,7 +30,7 @@ function moveWin(w,tx,ty,gx=tx,gy=ty){ // gx,gy: where the mover wants to end up
     if(ax)w.y=to;else w.x=to};
   const xf=abs(tx-ox)>abs(ty-oy);sweep(!xf);sweep(xf);
   // magnet: close small gaps
-  for(const o of wins){if(o===w||spent.has(pkey(o,w)))continue;const a=F(w),b=F(o),oy2=min(w.y+w.h,o.y+o.h)-max(w.y,o.y),ox2=min(a[2],b[2])-max(a[0],b[0]);let dx=0,dy=0;
+  for(const o of wins){if(o===w||o.mz>0||spent.has(pkey(o,w)))continue;const a=F(w),b=F(o),oy2=min(w.y+w.h,o.y+o.h)-max(w.y,o.y),ox2=min(a[2],b[2])-max(a[0],b[0]);let dx=0,dy=0;
     if(oy2>50){const g1=b[0]-a[2],g2=a[0]-b[2];if(g1>0&&g1<=14&&b[0]-gx-w.w<=14)dx=g1;else if(g2>0&&g2<=14&&gx-b[2]<=14)dx=-g2}
     if(!dx&&ox2>50){const g1=b[1]-a[3],g2=a[1]-b[3];if(g1>0&&g1<=14&&b[1]-gy-w.h<=14)dy=g1;else if(g2>0&&g2<=14&&gy-TB-b[3]<=14)dy=-g2}
     if(dx||dy){const n=[a[0]+dx,a[1]+dy,a[2]+dx,a[3]+dy];if(!wins.some(p=>p!==w&&(q=>n[0]<q[2]-.01&&n[2]>q[0]+.01&&n[1]<q[3]-.01&&n[3]>q[1]+.01)(F(p)))){w.x+=dx;w.y+=dy;break}}}

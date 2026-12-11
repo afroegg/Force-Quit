@@ -13,7 +13,7 @@ export async function scene(li,{wins={home:[60,120,700,420]},ens=[],items=[],me,
   await b.start(li);
   await b.call(c=>{const f=forceQuit,s=f.s,by=id=>s.wins.find(w=>w.id===id);
     for(const w of [...s.wins]){const g=c.wins[w.id];if(!g){w.d.remove();s.wins.splice(s.wins.indexOf(w),1);continue}
-      [w.x,w.y,w.w,w.h]=g;w.d.style.width=w.w+'px';w.d.style.height=w.h+26+'px';if(!g[4]){for(const k of w.d.querySelectorAll('.bk'))k.remove();w.bk=[]}}
+      [w.x,w.y,w.w,w.h]=g;w.w0=w.w;w.h0=w.h;w.d.style.width=w.w+'px';w.d.style.height=w.h+26+'px';if(!g[4]){for(const k of w.d.querySelectorAll('.bk'))k.remove();w.bk=[]}}
     const pool=[...s.ens];s.ens.splice(0);const list=[];
     for(const [k,w,x,y,o] of c.ens){const i=pool.findIndex(e=>e.k===k);if(i<0)throw Error('level has no '+k);const e=pool.splice(i,1)[0],W=by(w);e.w=W;e.x=W.x+x;e.y=W.y+y;e.walk=false;e.a=e.ta=0;Object.assign(e,o||{});list.push(e)}
     s.ens.push(...list);for(const e of pool)e.d.remove();

@@ -147,6 +147,13 @@ button{font:inherit;color:inherit;cursor:pointer}
 #hc{margin-left:auto;min-width:58px;justify-content:center}
 #hc.on{background:#ff2fb3}
 @media(max-width:640px){#bar{gap:5px;padding:5px}#hg span,#hs{display:none}#hg{min-width:56px}.cell{padding:0 6px;font-size:20px}#hw{min-width:0;flex:1}#hc{min-width:40px;margin-left:0}#bar button{padding:0 4px;font-size:13px;flex:none}}
+#desk.corner{cursor:nwse-resize}
+.fl{overflow:hidden}
+.rz{position:absolute;right:0;bottom:0;width:24px;height:24px;background:repeating-linear-gradient(-45deg,var(--k) 0 3px,var(--w) 3px 7px);clip-path:polygon(100% 0,100% 100%,0 100%)}
+.squeezed .rz{background:#8f86a3}
+.mini{box-shadow:none;outline:3px dashed var(--k);outline-offset:-3px}.mini .fl,.mini .rz{display:none}
+.mini .tb{background:linear-gradient(90deg,#1447ff var(--mz,100%),var(--k) var(--mz,100%));border:3px solid var(--k)}
+#ents>.gone{display:none}
 </style>
 </head>
 <body>
@@ -247,9 +254,11 @@ const TUT=[
 {t:()=>!doors.length?'Now SLAM it: throw a window hard into the other. Popups right at the edge close. Popups a bit further fall over. Tougher ones only get stunned, right at the edge.':run.slam?'Good slam. Finish what is left before it gets up.':'Too gentle, that was not a slam. Press R to try again.',w:[['home','Desktop',120,240,300,260,'line'],['b','Slam me',720,240,420,260,'diag']],e:[['popup','b',22,110],['modal','b',40,170],['popup','b',85,90]],i:[['send','home',200,60],['del','home',200,200]],need:()=>run.slam,miss:'That was not a slam. Throw the window harder. '},
 {t:()=>!run.jig?'Grab the Shake me window and jiggle it quickly, side to side. It never kills, but everyone inside is stunned. It eats a lot of grip.':'Stunned! Connect, get in, and finish them.',w:[['home','Desktop',120,240,300,260,'line'],['b','Shake me',560,240,380,260,'check']],e:[['popup','b',100,100],['toast','b',280,170]],i:[['del','home',200,60],['send','home',200,200]],need:()=>run.jig,miss:'You never jiggled it. '},
 {t:()=>!spent.size?'These two are linked. Pull the windows apart to shut them out.':'That link is gone for good. Use the spare window as a bridge to reach them.',w:[['home','Desktop',100,250,260,220,'line'],['b','Them',360,250,280,220,'diag'],['c','Spare window',760,540,320,160,'dots']],e:[['popup','b',230,60],['popup','b',230,170]],i:[['cut','home',60,60]],need:()=>spent.size,miss:'You did not break the link. Pull the windows apart first. '},
+{t:()=>run.sq?'Squeezed! Connect and finish the rest. Stretching a window the same way can reach a far room.':'Windows have a corner you can drag. Pull the marked corner of Squeeze me inward, FAST, until it stops. Popups caught at the wall close. Once per window.',w:[['home','Desktop',120,240,300,260,'line'],['b','Squeeze me',560,220,400,280,'check']],e:[['popup','b',375,90],['popup','b',70,200]],i:[['del','home',200,60]],need:()=>run.sq,miss:'You never squeezed it. Pull the corner in fast, all the way. '},
+{t:()=>run.mz?'Frozen for 4 seconds. Get ready, or fight someone else. It works once per window.':(touch?'Double-tap':'Double-click')+' the title bar of Noisy to minimize it'+(touch?'.':', or point at it and press Q.')+' Nothing inside can move, and nothing gets in or out.',w:[['home','Desktop',200,260,320,260,'line'],['b','Noisy',520,240,360,280,'dots']],e:[['toast','b',250,70],['toast','b',250,220]],i:[['send','home',100,50],['del','home',100,210]],need:()=>run.mz,miss:'You never minimized it. '},
 {t:()=>'Striped windows are pinned and never move. Yellow flashing ones will ram you: grab it to stop it, or be ready. Last one!',w:[['home','Desktop',120,240,300,240,'line'],['p','Pinned',520,60,300,160,'grid','p'],['h','Hostile',860,320,300,220,'diag','a']],e:[['popup','h',80,80],['popup','h',220,150]],i:[['send','home',200,60]]}];
 let stage=0;
-LV.push({n:'Tutorial',c:['#0fa59a','#ffe9f2','#ffd3e4','#1d4ed8'],root:45,msg:['Front Desk','Welcome to the night shift. Nine quick things, then the desktop is yours. You can die here as often as you like.'],get w(){return TUT[stage].w},get e(){return TUT[stage].e},get i(){return TUT[stage].i}});
+LV.push({n:'Tutorial',c:['#0fa59a','#ffe9f2','#ffd3e4','#1d4ed8'],root:45,msg:['Front Desk','Welcome to the night shift. Eleven quick things, then the desktop is yours. You can die here as often as you like.'],get w(){return TUT[stage].w},get e(){return TUT[stage].e},get i(){return TUT[stage].i}});
 const WP={click:{n:'Click',r:44,a:1,cd:.28},del:{n:'Delete',r:62,a:1.25,cd:.34},cut:{n:'Cut',r:50,a:.9,cd:.17},send:{n:'Send',am:9,cd:.2,gun:1,s:.02},spray:{n:'Spray',am:5,cd:.62,gun:1,s:.24,p:8,life:.34},auto:{n:'Autofill',am:28,cd:.075,gun:1,s:.09}};
 const EN={popup:{hp:1,v:158,rad:16,pts:400,grunt:1},toast:{hp:1,v:105,rad:15,pts:500},modal:{hp:3,v:78,rad:26,pts:800},spin:{hp:1,v:262,rad:14,pts:500},sys:{hp:24,v:0,rad:44,pts:5000,boss:1},capt:{hp:1,v:95,rad:18,pts:700,turn:1.7},fork:{hp:1,v:130,rad:18,pts:300},av:{hp:16,v:0,rad:44,pts:3500,boss:1}};
 const SLAM={v:430,kill:980,close:36,far:95},DOWN={knock:4.5,slam:4.5,stun:3.5,jiggle:3};
@@ -278,9 +287,9 @@ function load(i){
   $('#wall').innerHTML=`<b>${(L.n+' ').repeat(4)}</b>`.repeat(3);
   world.textContent='';wins=[];doors=[];ens=[];items=[];buls=[];debs=[];fx=[];grab=null;exit=null;auto=null;autoT=i===TI?2.5:6;bossSpawn=false;stop=0;shake=0;fire=tap=false;spent.clear();autoMv=false;
   for(const [id,t,x,y,w,h,f,fl='',bk=[]] of L.w){
-    const d=el('win'+(fl.includes('p')?' pin':''),`<div class="tb">${t}<i></i><i></i></div><div class="fl ${f}"><canvas width="${w}" height="${h}"></canvas>${bk.map(b=>`<div class="bk ${b[4]}" style="left:${b[0]}px;top:${b[1]}px;width:${b[2]}px;height:${b[3]}px"></div>`).join('')}</div>`,world);
+    const d=el('win'+(fl.includes('p')?' pin':''),`<div class="tb">${t}<i></i><i></i></div><div class="fl ${f}"><canvas width="${Math.ceil(w*1.3)}" height="${Math.ceil(h*1.3)}"></canvas>${bk.map(b=>`<div class="bk ${b[4]}" style="left:${b[0]}px;top:${b[1]}px;width:${b[2]}px;height:${b[3]}px"></div>`).join('')}</div>${fl.includes('p')?'':'<div class="rz"></div>'}`,world);
     d.style.width=w+'px';d.style.height=h+TB+'px';
-    wins.push({id,x,y,w,h,pin:fl.includes('p'),host:fl.includes('a'),bk,d,g:d.querySelector('canvas').getContext('2d')});
+    wins.push({id,x,y,w,h,w0:w,h0:h,pin:fl.includes('p'),host:fl.includes('a'),bk,d,g:d.querySelector('canvas').getContext('2d')});
   }
   ents=el('','',world);ents.id='ents';
   for(const [k,w,x,y] of L.e)addE(k,win(w),win(w).x+x,win(w).y+y);
@@ -297,7 +306,7 @@ function give(k,am){me.wp=k;me.am=am??0;const g=me.d.children[1];g.innerHTML=k==
 // ---------- geometry: walkable = window bodies + doors - blocks ----------
 function link(){
   const old=doors,same=(o,d)=>o.a===d.a&&o.b===d.b&&o.v===d.v,pair=d=>pkey(d.a,d.b);doors=[];
-  for(const a of wins)for(const b of wins){if(a===b||spent.has(pkey(a,b)))continue;
+  for(const a of wins)for(const b of wins){if(a===b||a.mz>0||b.mz>0||spent.has(pkey(a,b)))continue;
     if(abs(a.x+a.w-b.x)<1.5){const y0=max(a.y,b.y),y1=min(a.y+a.h,b.y+b.h);if(y1-y0>=52){const m=(y0+y1)/2,h=min(66,(y1-y0)/2);doors.push({a,b,v:0,x0:b.x-5,x1:b.x+5,y0:m-h,y1:m+h})}}
     if(abs(a.y+a.h-(b.y-TB))<1.5){const x0=max(a.x,b.x),x1=min(a.x+a.w,b.x+b.w);if(x1-x0>=52){const m=(x0+x1)/2,h=min(66,(x1-x0)/2);doors.push({a,b,v:1,x0:m-h,x1:m+h,y0:b.y-TB-4,y1:b.y+1})}}}
   for(const d of doors){const o=old.find(o=>same(o,d));d.fresh=!o;d.d=o?o.d:el('door','',world);d.d.style.width=d.x1-d.x0+'px';d.d.style.height=d.y1-d.y0+'px';put(d.d,d.x0,d.y0)}
@@ -306,14 +315,14 @@ function link(){
 const inW=(w,x,y,r)=>x>=w.x+r&&x<=w.x+w.w-r&&y>=w.y+r&&y<=w.y+w.h-r;
 function ok(x,y,r){
   let f=false;
-  for(const w of wins)if(inW(w,x,y,r)){for(const b of w.bk){const bx=w.x+b[0],by=w.y+b[1];if(x>bx-r&&x<bx+b[2]+r&&y>by-r&&y<by+b[3]+r)return false}f=true;break}
+  for(const w of wins)if(!(w.mz>0)&&inW(w,x,y,r)){for(const b of w.bk){const bx=w.x+b[0],by=w.y+b[1];if(x>bx-r&&x<bx+b[2]+r&&y>by-r&&y<by+b[3]+r)return false}f=true;break}
   if(f)return true;
   for(const d of doors)if(d.v?(x>=d.x0+r&&x<=d.x1-r&&y>=d.y0-r&&y<=d.y1+r):(y>=d.y0+r&&y<=d.y1-r&&x>=d.x0-r&&x<=d.x1+r))return true;
   return false;
 }
 function los(ax,ay,bx,by,r=2){const l=hypot(bx-ax,by-ay),n=Math.ceil(l/min(7,r*1.9));for(let i=1;i<n;i++)if(!ok(ax+(bx-ax)*i/n,ay+(by-ay)*i/n,r))return false;return true}
 function step(o,dx,dy,r){let m=false;if(dx&&ok(o.x+dx,o.y,r)){o.x+=dx;m=true}if(dy&&ok(o.x,o.y+dy,r)){o.y+=dy;m=true}own(o);return m}
-function own(o){if(inW(o.w,o.x,o.y,0))return;for(const w of wins)if(w!==o.w&&inW(w,o.x,o.y,0)){o.w=w;return}}
+function own(o){if(inW(o.w,o.x,o.y,0))return;for(const w of wins)if(w!==o.w&&!(w.mz>0)&&inW(w,o.x,o.y,0)){o.w=w;return}}
 function tuck(o,r){if(ok(o.x,o.y,r))return;o.x=clamp(o.x,o.w.x+r+.5,o.w.x+o.w.w-r-.5);o.y=clamp(o.y,o.w.y+r+.5,o.w.y+o.w.h-r-.5);
   for(let q=6;q<140&&!ok(o.x,o.y,r);q+=6)for(let a=0;a<6.2;a+=.4)if(inW(o.w,o.x+cos(a)*q,o.y+sin(a)*q,r)&&ok(o.x+cos(a)*q,o.y+sin(a)*q,r)){o.x+=cos(a)*q;o.y+=sin(a)*q;return}}
 function place(){for(const w of wins)put(w.d,w.x,w.y-TB)}
@@ -326,7 +335,7 @@ function moveWin(w,tx,ty,gx=tx,gy=ty){ // gx,gy: where the mover wants to end up
     if(ax)w.y=to;else w.x=to};
   const xf=abs(tx-ox)>abs(ty-oy);sweep(!xf);sweep(xf);
   // magnet: close small gaps
-  for(const o of wins){if(o===w||spent.has(pkey(o,w)))continue;const a=F(w),b=F(o),oy2=min(w.y+w.h,o.y+o.h)-max(w.y,o.y),ox2=min(a[2],b[2])-max(a[0],b[0]);let dx=0,dy=0;
+  for(const o of wins){if(o===w||o.mz>0||spent.has(pkey(o,w)))continue;const a=F(w),b=F(o),oy2=min(w.y+w.h,o.y+o.h)-max(w.y,o.y),ox2=min(a[2],b[2])-max(a[0],b[0]);let dx=0,dy=0;
     if(oy2>50){const g1=b[0]-a[2],g2=a[0]-b[2];if(g1>0&&g1<=14&&b[0]-gx-w.w<=14)dx=g1;else if(g2>0&&g2<=14&&gx-b[2]<=14)dx=-g2}
     if(!dx&&ox2>50){const g1=b[1]-a[3],g2=a[1]-b[3];if(g1>0&&g1<=14&&b[1]-gy-w.h<=14)dy=g1;else if(g2>0&&g2<=14&&gy-TB-b[3]<=14)dy=-g2}
     if(dx||dy){const n=[a[0]+dx,a[1]+dy,a[2]+dx,a[3]+dy];if(!wins.some(p=>p!==w&&(q=>n[0]<q[2]-.01&&n[2]>q[0]+.01&&n[1]<q[3]-.01&&n[3]>q[1]+.01)(F(p)))){w.x+=dx;w.y+=dy;break}}}
@@ -350,6 +359,40 @@ function jiggle(w,dx,dy,dt){const g=grab;g.jt=(g.jt||0)-dt;if(g.jt<=0)g.jn=0;con
   if(dx*(g.jx||0)+dy*(g.jy||0)<0){if(l>=14){g.jn=(g.jn||0)+1;g.jt=.45}g.jx=dx;g.jy=dy}else{g.jx=(g.jx||0)+dx;g.jy=(g.jy||0)+dy}
   if((g.jn||0)<4)return;g.jn=0;const t=ens.filter(e=>e.w===w&&!EN[e.k].boss&&!(e.dn>0)&&T>(e.jim||0));if(!t.length)return;
   run.jig=1;me.grip=max(0,me.grip-30);sfx('slam');shake=max(shake,8);fly(w.x+w.w/2,w.y+20,'SHAKEN');for(const e of t){e.jim=T+8;knock(e,DOWN.jiggle,true)}}
+// ---------- window tricks: resize (drag the corner) and minimize (double-click the title bar, or Q) ----------
+const SIZE={min:.6,max:1.3,wait:4,cost:25};
+// limits: never smaller than its blocks need, never bigger than the desktop
+function sizeMin(w){let x=110,y=84;for(const b of w.bk){x=max(x,b[0]+b[2]+30);y=max(y,b[1]+b[3]+30)}return[min(w.w0,max(x,Math.round(w.w0*SIZE.min))),min(w.h0,max(y,Math.round(w.h0*SIZE.min)))]}
+const cornerAt=(x,y,p=4)=>wins.find(w=>!w.pin&&!(w.mz>0)&&x>=w.x+w.w-24-p&&x<=w.x+w.w+p&&y>=w.y+w.h-24-p&&y<=w.y+w.h+p&&!doors.some(d=>x>=d.x0&&x<=d.x1&&y>=d.y0-4&&y<=d.y1+4)&&!ens.some(e=>hypot(e.x-x,e.y-y)<EN[e.k].rad+6));
+// move the right and bottom walls. They stop at other windows, and snap to one that is close enough to link
+function resizeWin(w,tw,th,gw=tw,gh=th){ // gw,gh: the size the mover wants in the end; the magnet lets go when that is out of its reach
+  const ow=w.w,oh=w.h,[nx,ny]=sizeMin(w);let nw=clamp(tw,nx,min(Math.round(w.w0*SIZE.max),W-3-w.x)),nh=clamp(th,ny,min(Math.round(w.h0*SIZE.max),H-3-w.y));
+  for(const o of wins)if(o!==w&&w.y-TB<o.y+o.h-.01&&w.y+oh>o.y-TB+.01&&o.x>=w.x+ow-1){const g=o.x-w.x;if(nw>g||nw<=g&&g-gw<=14&&g-nw<=14&&!spent.has(pkey(o,w))&&min(w.y+oh,o.y+o.h)-max(w.y,o.y)>=52)nw=g}
+  for(const o of wins)if(o!==w&&w.x<o.x+o.w-.01&&w.x+nw>o.x+.01&&o.y-TB>=w.y+oh-1){const g=o.y-TB-w.y;if(nh>g||nh<=g&&g-gh<=14&&g-nh<=14&&!spent.has(pkey(o,w))&&min(w.x+nw,o.x+o.w)-max(w.x,o.x)>=52)nh=g}
+  const m=hypot(nw-ow,nh-oh);if(m<1e-6)return 0;
+  w.w=nw;w.h=nh;w.d.style.width=nw+'px';w.d.style.height=nh+TB+'px';
+  link();tuck(me,R);for(const e of ens)tuck(e,min(R,EN[e.k].rad));for(const i of items)tuck(i,8);flowT=0;
+  // a wall that has gone as far in as it can, this frame
+  if((nw<ow&&nw<=nx+.01)||(nh<oh&&nh<=ny+.01)){if(!grab.hit)grab.hit=[0,0];if(nw<ow&&nw<=nx+.01)grab.hit[0]=1;if(nh<oh&&nh<=ny+.01)grab.hit[1]=1}
+  return m}
+// squeeze: slam a wall shut on the people inside. The rules of a slam, and once per window.
+function squeezed(w,v){const h=grab?.hit;if(!h)return;grab.hit=null;if(w.sq||v<=SLAM.v)return;
+  const t=ens.filter(e=>e.w===w&&!EN[e.k].boss&&((h[0]&&w.x+w.w-e.x<=SLAM.close)||(h[1]&&w.y+w.h-e.y<=SLAM.close)));if(!t.length)return;
+  w.sq=1;w.d.classList.add('squeezed');run.sq=1;sfx('slam');shake=max(shake,12);fly(w.x+w.w-60,w.y+w.h-40,'SQUEEZE');
+  for(const e of t){if(EN[e.k].grunt&&v>SLAM.kill)kill(e,'squeeze',atan2(-h[1],-h[0]));else knock(e,EN[e.k].grunt?DOWN.slam:DOWN.stun,!EN[e.k].grunt)}}
+// minimize: shut a room for a few seconds. Nothing inside moves, and nothing gets in or out.
+function minimize(w){if(st!=='play'||me.ex||!w||w.mz>0)return;const no=t=>{fly(clamp(w.x+w.w/2,60,W-60),w.y-6,t);sfx('dry')};
+  if(w.pin)return no('Pinned');if(w.used)return no('Already used');
+  if(w===me.w||[[1,0],[-1,0],[0,1],[0,-1]].some(([x,y])=>inW(w,me.x+x*(R+1),me.y+y*(R+1),0)))return no('You are in it');
+  if(me.grip<SIZE.cost)return no('Not enough grip');
+  if(grab?.w===w)grab=null;if(auto?.w===w){w.d.classList.remove('warn');auto=null}
+  me.grip-=SIZE.cost;w.used=1;w.mz=SIZE.wait;run.mz=1;w.links=doors.filter(d=>d.a===w||d.b===w).map(d=>pkey(d.a,d.b));
+  w.d.classList.add('mini');autoMv=true;link();autoMv=false;tuck(me,R);for(const e of ens)if(e.w!==w)tuck(e,min(R,EN[e.k].rad));for(const i of items)if(i.w!==w)tuck(i,8);
+  flowT=0;sfx('dock');fly(w.x+w.w/2,w.y+20,'Minimized')}
+function tricks(dt){for(const w of wins)if(w.mz>0){w.mz-=dt;w.d.style.setProperty('--mz',max(0,w.mz/SIZE.wait*100)+'%');if(w.mz>0)continue;
+  w.d.classList.remove('mini');link();for(const d of doors)if(d.a===w||d.b===w)d.fresh=false;
+  // a neighbour that was pulled away in the meantime has broken its link
+  if(st==='play')for(const k of w.links)if(!doors.some(d=>pkey(d.a,d.b)===k))spent.add(k);flowT=0;sfx('dock')}}
 // ---------- flow field ----------
 const C=20,GW=W/C,GH=H/C;
 function buildFlow(){flow=new Int16Array(GW*GH).fill(-1);const g=new Uint8Array(GW*GH);for(let y=0;y<GH;y++)for(let x=0;x<GW;x++)g[y*GW+x]=ok(x*C+10,y*C+10,12)?1:0;
@@ -368,8 +411,8 @@ function guts(e,n){for(let i=0;i<n&&debs.length<130;i++){const q=rnd()*6.28,v=16
 function stain(w,x,y,a,big,mark=true){const g=w.g;g.fillStyle=LV[li].c[3];for(let i=0;i<(big?60:26);i++){const q=a+(rnd()-.5)*1.6,r=rnd()*rnd()*(big?170:105),s=4+(rnd()*4|0)*4;g.globalAlpha=.85;g.fillRect(((x-w.x+cos(q)*r)/4|0)*4,((y-w.y+sin(q)*r)/4|0)*4,s,s)}g.globalAlpha=1;if(!mark)return;
   g.save();g.translate(x-w.x,y-w.y);g.rotate(a+.4);g.fillStyle='#fffdf6';g.strokeStyle='#14101c';g.lineWidth=3;g.fillRect(-16,-13,32,26);g.strokeRect(-16,-13,32,26);g.beginPath();g.moveTo(-8,-6);g.lineTo(8,6);g.moveTo(8,-6);g.lineTo(-8,6);g.stroke();g.restore()}
 function kill(e,how,a){const i=ens.indexOf(e);if(i<0)return;ens.splice(i,1);e.d.remove();
-  run.chain++;run.ct=2.6;run.best=max(run.best,run.chain);run.kills++;done.kill=1;if(how!=='quiet')run.used.add(how);if(how==='slam')run.slams++;
-  const p=(EN[e.k].pts+(how==='slam'?400:how==='execute'?300:0))*run.chain;run.score+=p;me.grip=min(100,me.grip+20);
+  run.chain++;run.ct=2.6;run.best=max(run.best,run.chain);run.kills++;done.kill=1;if(how!=='quiet')run.used.add(how);if(how==='slam'||how==='squeeze')run.slams++;
+  const p=(EN[e.k].pts+(how==='slam'||how==='squeeze'?400:how==='execute'?300:0))*run.chain;run.score+=p;me.grip=min(100,me.grip+20);
   fly(e.x,e.y-20,`+${p}`);const bs=EN[e.k].boss;shards(e,a,bs?30:8);if(bs)guts(e,24);stain(e.w,e.x,e.y,a,bs);sfx('kill');shake=max(shake,bs?22:7);stop=bs?.25:.045;
   if(e.k==='fork'&&!['execute','slam','quiet'].includes(how)){fly(e.x,e.y,'Split');for(const s of [-1,1]){const n=addE('popup',e.w,e.x-sin(a)*s*20,e.y+cos(a)*s*20);tuck(n,13);n.s='hot';n.cd=.7;knock(n,.7,true);run.total++}}
   if(e.k==='toast'&&how!=='quiet')addI(rnd()<.25?'auto':'send',e.w,e.x,e.y,Math.ceil((6+(rnd()*4|0))*(cur()==='cross'?1.5:1)));else if(e.k==='popup'&&rnd()<.16)addI(rnd()<.5?'del':'cut',e.w,e.x,e.y);
@@ -402,7 +445,7 @@ function exTick(dt){const x=me.ex,e=x.e;if(st!=='play'||!ens.includes(e)){me.ex=
   for(const s of [-1,1]){const d=el('e down '+e.k),b=e.d.children[0].cloneNode(true);b.style.clipPath=s<0?'inset(-8px -8px 50% -8px)':'inset(50% -8px -8px -8px)';d.append(b);fx.push({d,t:.5,x:e.x,y:e.y,vx:-sin(a)*s*130,vy:cos(a)*s*130})}
   kill(e,'execute',a);stop=.11;shake=max(shake,16)}
 function rooms(w){const s=new Set([w]);for(const c of s)for(const d of doors){if(d.a===c)s.add(d.b);if(d.b===c)s.add(d.a)}return s} // every window you can walk to from w
-function use(){if(st!=='play'&&st!=='clear'||me.ex)return;let b=null,bd=44;for(const i of items){const l=hypot(i.x-me.x,i.y-me.y);if(!i.vx&&!i.vy&&l<bd){b=i;bd=l}}
+function use(){if(st!=='play'&&st!=='clear'||me.ex)return;let b=null,bd=44;for(const i of items){if(i.w.mz>0)continue;const l=hypot(i.x-me.x,i.y-me.y);if(!i.vx&&!i.vy&&l<bd){b=i;bd=l}}
   const drop=me.wp!=='click'?[me.wp,me.am]:null;
   if(b){items.splice(items.indexOf(b),1);b.d.remove();if(drop&&!(WP[drop[0]].gun&&!drop[1]))addI(drop[0],me.w,me.x,me.y,drop[1]);give(b.k,b.am);sfx('pick');done.pick=1}
   else if(drop){const i=addI(drop[0],me.w,me.x,me.y,drop[1]);i.vx=cos(me.a)*720;i.vy=sin(me.a)*720;i.t=.55;give('click');sfx('swing')}
@@ -412,23 +455,23 @@ function ring(x,y){const d=el('mq');d.style.width=d.style.height='150px';fx.push
 // ---------- update ----------
 function pdrag(dt){
   if(!grab)return;const w=grab.w;if(me.grip<=0){grab=null;fly(me.x,me.y-26,'Lost grip');return}
-  let dx=mx-grab.ox-w.x,dy=my-grab.oy-w.y;const l=hypot(dx,dy),mxs=1500*dt;if(l>mxs){dx*=mxs/l;dy*=mxs/l}
-  const px=w.x,py=w.y,m=l>.5?moveWin(w,w.x+dx,w.y+dy,mx-grab.ox,my-grab.oy):0;me.grip=max(0,me.grip-m*(cur()==='hand'?.035:.07));
+  let dx=mx-grab.ox-w.x,dy=my-grab.oy-w.y;if(grab.sz){dx=mx-grab.ox-w.w;dy=my-grab.oy-w.h}const l=hypot(dx,dy),mxs=1500*dt;if(l>mxs){dx*=mxs/l;dy*=mxs/l}
+  const px=w.x,py=w.y,m=l>.5?grab.sz?resizeWin(w,w.w+dx,w.h+dy,mx-grab.ox,my-grab.oy):moveWin(w,w.x+dx,w.y+dy,mx-grab.ox,my-grab.oy):0;me.grip=max(0,me.grip-m*(cur()==='hand'?.035:.07));
   // speed over the last two 60 fps frames (33 ms), whatever the frame rate; pushing against something solid does not count
   const want=min(l,mxs),free=m>=want*.6;grab.h.unshift([dt,free||grab.free?want:min(m,want)]);grab.free=free;let hs=0,ht=0,n=0;while(n<grab.h.length&&ht<.032){ht+=grab.h[n][0];hs+=grab.h[n++][1]}grab.h.length=n;
-  grab.v=max(ht?hs/ht:0,grab.v*.86**(dt*60));grab.m+=m;if(grab.m>12)done.drag=1;jiggle(w,w.x-px,w.y-py,dt);if(m&&docked(w,grab.v))grab=null} // linking two windows lets go of the one you hold
+  grab.v=max(ht?hs/ht:0,grab.v*.86**(dt*60));grab.m+=m;if(grab.sz){squeezed(w,grab.v);if(m&&docked(w,0))grab=null;return}if(grab.m>12)done.drag=1;jiggle(w,w.x-px,w.y-py,dt);if(m&&docked(w,grab.v))grab=null} // linking two windows lets go of the one you hold
 function tryGrab(){for(let i=wins.length-1;i>=0;i--){const w=wins[i];if(mx>=w.x&&mx<=w.x+w.w&&my>=w.y-TB&&my<=w.y+w.h){startGrab(w);return}}}
-function startGrab(w){if(st!=='play'&&st!=='clear'||me.ex)return;if(w.pin){fly(w.x+w.w/2,w.y-6,'Pinned');sfx('dry');return}if(auto&&auto.w===w){w.d.classList.remove('warn');auto=null}grab={w,ox:mx-w.x,oy:my-w.y,v:0,free:1,h:[],m:0};sfx('pick')}
+function startGrab(w,sz=0){if(w.mz>0)return;if(st!=='play'&&st!=='clear'||me.ex)return;if(w.pin){fly(w.x+w.w/2,w.y-6,'Pinned');sfx('dry');return}if(auto&&auto.w===w){w.d.classList.remove('warn');auto=null}grab={w,sz,ox:mx-(sz?w.w:w.x),oy:my-(sz?w.h:w.y),v:0,free:1,h:[],m:0};sfx('pick')}
 const barAt=(x,y,p=4)=>doors.some(d=>x>=d.x0&&x<=d.x1&&y>=d.y0-4&&y<=d.y1+4)||ens.some(e=>hypot(e.x-x,e.y-y)<EN[e.k].rad+6)?undefined:wins.find(w=>x>=w.x-p&&x<=w.x+w.w+p&&y>=w.y-TB-p&&y<=w.y+(p>4?4:0));
 function hostile(dt){ // windows that move on their own
   if(auto){const w=auto.w;auto.t-=dt;if(auto.t>0)return;w.d.classList.remove('warn');const t=me.w;if(t===w||auto.t<-2.2){auto=null;return}
     const cx=t.x+t.w/2-w.w/2,cy=t.y+t.h/2-w.h/2,c=[[t.x-w.w,cy],[t.x+t.w,cy],[cx,t.y-TB-w.h],[cx,t.y+t.h+TB]].sort((a,b)=>hypot(a[0]-w.x,a[1]-w.y)-hypot(b[0]-w.x,b[1]-w.y))[0];
     const dx=c[0]-w.x,dy=c[1]-w.y,l=hypot(dx,dy),m=min(l,620*dt);if(l<1||doors.some(d=>(d.a===w&&d.b===t)||(d.b===w&&d.a===t))){auto=null;for(const e of ens)if(e.w===w)wake(e);return}
     autoMv=true;moveWin(w,w.x+dx/l*m,w.y+dy/l*m,c[0],c[1]);autoMv=false;for(const d of doors)if(d.fresh&&(d.a===w||d.b===w)){d.fresh=false;shake=max(shake,8);sfx('slam')}return}
-  autoT-=dt;if(autoT<=0){autoT=li===NL-1?6:7.5;const c=wins.filter(w=>w.host&&w!==me.w&&!spent.has(pkey(w,me.w))&&(!grab||grab.w!==w)&&ens.some(e=>e.w===w)&&!doors.some(d=>(d.a===w&&d.b===me.w)||(d.b===w&&d.a===me.w)));if(c.length){const w=c[rnd()*c.length|0];auto={w,t:1.1};w.d.classList.add('warn');sfx('warn')}}}
+  autoT-=dt;if(autoT<=0){autoT=li===NL-1?6:7.5;const c=wins.filter(w=>w.host&&!(w.mz>0)&&w!==me.w&&!spent.has(pkey(w,me.w))&&(!grab||grab.w!==w)&&ens.some(e=>e.w===w)&&!doors.some(d=>(d.a===w&&d.b===me.w)||(d.b===w&&d.a===me.w)));if(c.length){const w=c[rnd()*c.length|0];auto={w,t:1.1};w.d.classList.add('warn');sfx('warn')}}}
 function enemy(e,dt){
   const q=EN[e.k],dx=me.x-e.x,dy=me.y-e.y,l=hypot(dx,dy),a=atan2(dy,dx);
-  if(e.dn>0){e.dn-=dt;if(e.dn<=0){e.d.classList.remove('down','stun');e.s='hot';e.cd=.4}return}
+  if(e.w.mz>0)return;if(e.dn>0){e.dn-=dt;if(e.dn<=0){e.d.classList.remove('down','stun');e.s='hot';e.cd=.4}return}
   const live=st==='play',v=live&&l<640&&(e.s!=='idle'||l<90||abs(adiff(a,e.a))<1.05)&&los(e.x,e.y,me.x,me.y);
   if(e.s==='idle'){
     if(v){e.see+=dt;if(e.see>.24)wake(e)}else e.see=max(0,e.see-dt);
@@ -456,7 +499,7 @@ function update(dt){
       if(abs(dx)>.5&&me.x===px){for(const o of [4,-4,9,-9,15,-15])if(ok(me.x+sign(dx)*5,me.y+o,R)){step(me,0,sign(o)*2.6*dt*60*.7,R);break}}
       else if(abs(dy)>.5&&me.y===py){for(const o of [4,-4,9,-9,15,-15])if(ok(me.x+o,me.y+sign(dy)*5,R)){step(me,sign(o)*2.6*dt*60*.7,0,R);break}}}
     if(me.ex);else if(aim&&hypot(aim.dx,aim.dy)>10)me.a=atan2(aim.dy,aim.dx);else if(!touch)me.a=atan2(my-me.y,mx-me.x);
-    pdrag(dt);if(!grab)me.grip=min(100,me.grip+11*dt);
+    tricks(dt);pdrag(dt);if(!grab)me.grip=min(100,me.grip+11*dt);
     if(st==='play'&&!me.ex&&(fire||tap||aim&&hypot(aim.dx,aim.dy)>26)){attack();if(me.wp!=='auto'&&!aim)fire=false}tap=false;
     if(run.chain){run.ct-=dt;if(run.ct<=0){run.chain=0;hud()}}
     flowT-=dt;if(flowT<=0){flowT=.14;buildFlow()}
@@ -493,8 +536,8 @@ function view(dt){
   const near=st==='play'&&!me.ex?downed():null;for(const e of ens)e.d.classList.toggle('exable',e===near);$('#xbtn').style.display=touch&&near?'block':'none';
   for(const w of wins){w.d.classList.toggle('hold',grab?.w===w);w.d.classList.toggle('spent',!!grab&&grab.w!==w&&spent.has(pkey(grab.w,w)))}
   if(LV[li].dark){const lit=st==='clear'?null:rooms(me.w),hid=o=>lit&&!lit.has(o.w);for(const w of wins)w.d.classList.toggle('dim',hid({w}));for(const o of [...ens,...items])o.d.style.visibility=hid(o)?'hidden':''}
-  if(exit)put(exit,exit.w.x+exit.w.w/2,exit.w.y+exit.w.h/2);
-  desk.classList.toggle('grab',!!grab);desk.classList.toggle('overbar',!grab&&(st==='play'||st==='clear')&&!!barAt(mx,my));
+  for(const o of [...ens,...items])o.d.classList.toggle('gone',o.w.mz>0);if(exit)put(exit,exit.w.x+exit.w.w/2,exit.w.y+exit.w.h/2);
+  desk.classList.toggle('grab',!!grab);const free=!touch&&(st==='play'||st==='clear'),cn=grab?grab.sz:free&&!!cornerAt(mx,my);desk.classList.toggle('corner',!!cn);desk.classList.toggle('overbar',!grab&&free&&!cn&&!!barAt(mx,my));
   $('#hg i').style.transform=`scaleX(${me.grip/100})`;
 }
 function hud(){const q=WP[me.wp];$('#hw').textContent=q.n+(q.gun?' '+me.am:'');$('#hl').textContent=ens.length+' open';const c=$('#hc');c.textContent='x'+run.chain;c.classList.toggle('on',run.chain>1);$('#hs').textContent=run.score.toLocaleString('en')}
@@ -519,27 +562,29 @@ function title(){st='title';music.mode=0;load(next());
   <p>You are a cursor. Every room is a window. Close everything inside, and if you don't like the floor plan, drag it.</p>
   <div class="lv">${LV.slice(0,NL).map((l,i)=>`<button data-l="${i}" style="--lc:${l.c[0]}" ${open(i)?'':'disabled'}>${l.n}<small>${save.best[i]?.g||(open(i)?'New':'Locked')}</small></button>`).join('')}</div>
   <div class="row"><button class="bt go" data-l="${cleared()||save.tut?next():TI}">${cleared()||save.tut?'Continue':'Start'}</button>${cleared()||save.tut?`<button class="bt" data-l="${TI}">Tutorial</button>`:'<button class="bt" data-l="0">Skip tutorial</button>'}<button class="bt" data-h>How to play</button>${exeBt()}</div></div></div>`)}
-function how(back){show(`<div class="box"><header><span>readme.txt</span></header><div class="in"><h2>How to play</h2><dl class="keys"><dt>W A S D</dt><dd>Move</dd><dt>Left click</dt><dd>Attack with what you hold. A bare click only knocks down.</dd><dt>F, or click, on the downed</dt><dd>Execute. It pays extra, but you can be hit while you do it. G switches the animation off.</dd><dt>Right click or E</dt><dd>Pick up a tool, or throw the one you hold</dd><dt>Drag a title bar</dt><dd>Move that window. Space grabs the window under the pointer.</dd><dt>Touching windows</dt><dd>Share a door. Each pair connects only once: pull them apart and that link is gone for good.</dd><dt>Fast contact</dt><dd>A slam. Popups right at the edge close if it is very fast, popups nearby fall over, tougher ones are stunned only right at the edge. Bosses do not care.</dd><dt>Jiggle a window</dt><dd>Stuns everyone inside. Costs a lot of grip.</dd><dt>Grip</dt><dd>Dragging spends it. Closing things refills it.</dd><dt>R, M, Esc</dt><dd>Restart, mute, pause</dd><dt>On a phone</dt><dd>Left half moves, right half aims and attacks, title bars drag.</dd></dl><div class="row"><button class="bt go" data-b="${back}">Back</button></div></div></div>`)}
+function how(back){show(`<div class="box"><header><span>readme.txt</span></header><div class="in"><h2>How to play</h2><dl class="keys"><dt>W A S D</dt><dd>Move</dd><dt>Left click</dt><dd>Attack with what you hold. A bare click only knocks down.</dd><dt>F, or click, on the downed</dt><dd>Execute. It pays extra, but you can be hit while you do it. G switches the animation off.</dd><dt>Right click or E</dt><dd>Pick up a tool, or throw the one you hold</dd><dt>Drag a title bar</dt><dd>Move that window. Space grabs the window under the pointer.</dd><dt>Touching windows</dt><dd>Share a door. Each pair connects only once: pull them apart and that link is gone for good.</dd><dt>Fast contact</dt><dd>A slam. Popups right at the edge close if it is very fast, popups nearby fall over, tougher ones are stunned only right at the edge. Bosses do not care.</dd><dt>Jiggle a window</dt><dd>Stuns everyone inside. Costs a lot of grip.</dd><dt>Drag a corner</dt><dd>Resize that window. Stretch it to reach another, or squeeze it as small as it goes: shut fast, it closes popups caught at the wall and stuns the rest. Once per window.</dd><dt>Q, or double-click a title bar</dt><dd>Minimize that window for 4 seconds. Nothing in it moves, and nothing gets in or out. Once per window.</dd><dt>Grip</dt><dd>Dragging spends it. Closing things refills it.</dd><dt>R, M, Esc</dt><dd>Restart, mute, pause</dd><dt>On a phone</dt><dd>Left half moves, right half aims and attacks, title bars drag.</dd></dl><div class="row"><button class="bt go" data-b="${back}">Back</button></div></div></div>`)}
 function brief(i){st='msg';load(i);music.mode=1;const L=LV[i];
   show(`<div class="box"><header><span>1 new message</span><span>${i===TI?'Tutorial':`${i+1} of ${NL}`}</span></header><div class="in"><h2>${L.msg[0]}</h2><p>${L.msg[1]}</p>${i===TI?'':`<p style="font-weight:700;margin:16px 0 8px">Choose a cursor</p><div class="cus">${CU.map((c,n)=>`<button class="cu" data-c="${c[0]}" aria-pressed="${save.cur===c[0]}" ${cheat.all||n<=cleared()?'':'disabled'}>${ico(c[3])}${c[1]}</button>`).join('')}</div><p id="perk">${CU.find(c=>c[0]===save.cur)[2]}${cleared()<4?' Clear a level to unlock another.':''}</p>`}<div class="row"><button class="bt go" data-p>${i===TI?'Start':'Open '+L.n}</button><button class="bt" data-t>Back</button></div></div></div>`)}
 function play(){hide();load(li);st='play';$('#dead').style.display='none';music.mode=1;desk.focus()}
 function pause(){if(st!=='play'&&st!=='clear')return;const p=st;st='pause';grab=null;fire=tap=false;music.mode=0;show(`<div class="box"><header><span>Paused</span></header><div class="in"><h2>${LV[li].n} is waiting</h2><div class="row"><button class="bt go" data-r="${p}">Resume</button><button class="bt" data-p>Restart level</button>${li===TI?'<button class="bt" data-k>Skip step</button>':''}${exeBt()}<button class="bt" data-h="pause">How to play</button><button class="bt" data-t>Quit to menu</button></div></div></div>`);dlg.dataset.was=p}
 function result(){st='result';music.mode=0;const par=run.total*(run.total+1)/2*430*.55,tb=max(0,Math.round((run.total*7-run.t)*60)),vb=(run.used.size-1)*600,cb=run.best*300,sb=run.slams*500,tot=run.score+tb+vb+cb+sb,f=tot/(par+run.total*300),g=f>1.7?'A+':f>1.15?'A':f>.7?'B':f>.4?'C':'D';
   const old=save.best[li];if(!run.cheat){if(!old||tot>old.s)save.best[li]={s:tot,g};store()}const n=v=>v.toLocaleString('en');
-  show(`<div class="box"><header><span>${LV[li].n}: closed</span></header><div class="in"><div class="gr">${g}</div><h2>Session report</h2>${run.cheat?'<p><b>Cheats were on, so this grade is not saved.</b></p>':''}<table class="sc"><tbody><tr><td>Processes closed, ${run.kills}</td><td>${n(run.score)}</td></tr><tr><td>Longest chain, x${run.best}</td><td>${n(cb)}</td></tr><tr><td>Closed by a slam, ${run.slams}</td><td>${n(sb)}</td></tr><tr><td>Ways of closing, ${run.used.size}</td><td>${n(vb)}</td></tr><tr><td>Time, ${run.t.toFixed(1)} s</td><td>${n(tb)}</td></tr><tr><td><b>Total</b>${old&&tot<=old.s?` (best ${n(old.s)})`:''}</td><td>${n(tot)}</td></tr></tbody></table><div class="row"><button class="bt go" ${li<NL-1?`data-l="${li+1}"`:'data-e'}>${li<NL-1?'Next message':'Finish'}</button><button class="bt" data-p>Play again</button><button class="bt" data-t>Menu</button></div></div></div>`)}
+  show(`<div class="box"><header><span>${LV[li].n}: closed</span></header><div class="in"><div class="gr">${g}</div><h2>Session report</h2>${run.cheat?'<p><b>Cheats were on, so this grade is not saved.</b></p>':''}<table class="sc"><tbody><tr><td>Processes closed, ${run.kills}</td><td>${n(run.score)}</td></tr><tr><td>Longest chain, x${run.best}</td><td>${n(cb)}</td></tr><tr><td>Closed by slam or squeeze, ${run.slams}</td><td>${n(sb)}</td></tr><tr><td>Ways of closing, ${run.used.size}</td><td>${n(vb)}</td></tr><tr><td>Time, ${run.t.toFixed(1)} s</td><td>${n(tb)}</td></tr><tr><td><b>Total</b>${old&&tot<=old.s?` (best ${n(old.s)})`:''}</td><td>${n(tot)}</td></tr></tbody></table><div class="row"><button class="bt go" ${li<NL-1?`data-l="${li+1}"`:'data-e'}>${li<NL-1?'Next message':'Finish'}</button><button class="bt" data-p>Play again</button><button class="bt" data-t>Menu</button></div></div></div>`)}
 function ending(){st='end';show(`<div class="box"><header><span>Desktop</span></header><div class="in"><h2>Do you want to save changes?</h2><p>Someone left these open on purpose. A draft they never sent. A cart for two. A folder called "us". They were going to come back to it.</p><p>It is all closed now. You were very fast.</p><div class="row"><button class="bt go" data-f="0">Don't save</button><button class="bt" data-f="1">Cancel</button></div></div></div>`)}
 function fin(k){show(`<div class="box"><header><span>${k?'Inbox':'Front Desk'}</span></header><div class="in"><h2>${k?'Reopening windows':'Thank you'}</h2><p>${k?'One by one, they come back. Drafts. Cart. Photos. The cursor sits in the corner and does not click anything.':'The desktop is clean. Please leave the computer on. There will be more windows tomorrow.'}</p><div class="row"><button class="bt go" data-t>Back to menu</button></div></div></div>`)}
 dlg.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;audio();sfx('pick');const d=b.dataset;
-  if('l' in d){stage=0;if(+d.l===0&&!cleared()){save.tut=true;store()}brief(+d.l)}else if('x' in d){exeSet();b.textContent='Executions: '+(save.exe?'on':'off');b.setAttribute('aria-pressed',save.exe)}else if('k' in d){hide();if(stage<TUT.length-1){stage++;play()}else{run.slam=run.jig=1;stageEnd()}}else if('h' in d)how(d.h||'title');else if('b' in d){if(d.b==='pause'){st=dlg.dataset.was;pause()}else title()}else if('p' in d)play();else if('t' in d)title();else if('r' in d){hide();st=d.r;last='';if(st==='clear')tell('Everything is closed. Go back to Desktop and shut down.')}else if('e' in d)ending();else if('f' in d)fin(+d.f);
+  if('l' in d){stage=0;if(+d.l===0&&!cleared()){save.tut=true;store()}brief(+d.l)}else if('x' in d){exeSet();b.textContent='Executions: '+(save.exe?'on':'off');b.setAttribute('aria-pressed',save.exe)}else if('k' in d){hide();if(stage<TUT.length-1){stage++;play()}else{run.slam=run.jig=run.sq=run.mz=1;stageEnd()}}else if('h' in d)how(d.h||'title');else if('b' in d){if(d.b==='pause'){st=dlg.dataset.was;pause()}else title()}else if('p' in d)play();else if('t' in d)title();else if('r' in d){hide();st=d.r;last='';if(st==='clear')tell('Everything is closed. Go back to Desktop and shut down.')}else if('e' in d)ending();else if('f' in d)fin(+d.f);
   else if('c' in d){save.cur=d.c;store();for(const c of dlg.querySelectorAll('.cu'))c.setAttribute('aria-pressed',c.dataset.c===d.c);$('#perk').textContent=CU.find(c=>c[0]===d.c)[2]}});
 // ---------- input ----------
 const at=e=>{const r=desk.getBoundingClientRect();sx=e.clientX-r.left;sy=e.clientY-r.top},toW=()=>{mx=(sx-camx)/scale;my=(sy-camy)/scale};
 const stick=(id,p)=>{const s=$(id);s.style.display=p?'block':'none';if(p){s.style.transform=`translate(${p.x}px,${p.y}px)`;const l=max(1,hypot(p.dx,p.dy)/45);s.firstChild.style.transform=`translate(${p.dx/l}px,${p.dy/l}px)`}};
+// a title bar: once to drag, twice to minimize
+let barW=null,barT=0,barX=0,barY=0,barG=null;function barHit(w,x,y){const t=performance.now();if(barW===w&&t-barT<350&&hypot(x-barX,y-barY)<10&&!(barG?.m>3)&&st==='play'){barW=null;minimize(w);return}barW=w;barT=t;barX=x;barY=y;startGrab(w);barG=grab}
 desk.addEventListener('pointerdown',e=>{touch=e.pointerType==='touch';document.body.classList.toggle('touch',touch);if(dlg.contains(e.target)||e.target.id==='tbtn'||e.target.id==='xbtn'||e.target.closest?.('#cheats'))return;e.preventDefault();desk.focus();audio();const r=desk.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
   if(st==='dead'){play();return}if(st!=='play'&&st!=='clear')return;
-  if(!touch){at(e);toW();if(e.button===2){use();return}if(e.button)return;const b=barAt(mx,my);if(b)startGrab(b);else fire=tap=true;return}
-  const wx=(x-camx)/scale,wy=(y-camy)/scale,b=barAt(wx,wy,14);try{desk.setPointerCapture(e.pointerId)}catch{}
-  if(b&&!grab){mx=wx;my=wy;startGrab(b);if(grab)grab.id=e.pointerId;return}
+  if(!touch){at(e);toW();if(e.button===2){use();return}if(e.button)return;const c=cornerAt(mx,my),b=!c&&barAt(mx,my);if(c)startGrab(c,1);else if(b)barHit(b,sx,sy);else fire=tap=true;return}
+  const wx=(x-camx)/scale,wy=(y-camy)/scale,c=cornerAt(wx,wy,12),b=c||barAt(wx,wy,14);try{desk.setPointerCapture(e.pointerId)}catch{}
+  if(b&&!grab){mx=wx;my=wy;if(c)startGrab(c,1);else barHit(b,x,y);if(grab)grab.id=e.pointerId;return}
   const p={id:e.pointerId,x,y,dx:0,dy:0};p.t=performance.now();if(x<r.width/2){if(!mv){mv=p;stick('#s1',p)}}else if(!aim){aim=p;stick('#s2',p)}});
 desk.addEventListener('pointermove',e=>{if(e.pointerType!=='touch'){touch=false;document.body.classList.remove('touch');at(e);toW();return}const r=desk.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
   if(grab&&grab.id===e.pointerId){mx=(x-camx)/scale;my=(y-camy)/scale}for(const [p,s] of [[mv,'#s1'],[aim,'#s2']])if(p&&p.id===e.pointerId){p.dx=x-p.x;p.dy=y-p.y;stick(s,p)}});
@@ -553,7 +598,7 @@ addEventListener('keydown',e=>{if(dlg.classList.contains('on')){
     else if(e.key.toLowerCase()==='m'&&!e.repeat&&!e.ctrlKey&&!e.metaKey&&!e.altKey)mute();
     else if(e.key==='Tab'){e.preventDefault();const b=[...dlg.querySelectorAll('button:enabled')],i=b.indexOf(document.activeElement);b[(i+(e.shiftKey?-1:1)+b.length)%b.length]?.focus()}
     return}const k=e.key.toLowerCase();if(e.ctrlKey||e.metaKey||e.altKey)return;if([' ','arrowup','arrowdown','arrowleft','arrowright'].includes(k))e.preventDefault();
-  if(!e.repeat){if(k==='r'&&(st==='dead'||st==='play'||st==='clear')){play();return}if(k==='e')use();if(k==='f'&&st==='play')execute();if(k==='g'&&me){exeSet();fly(me.x,me.y-26,'Executions '+(save.exe?'on':'off'))}if(k===' '&&!grab)tryGrab();if(k==='escape'||k==='p')pause();if(k==='m')mute()}keys[k]=true});
+  if(!e.repeat){if(k==='r'&&(st==='dead'||st==='play'||st==='clear')){play();return}if(k==='e')use();if(k==='f'&&st==='play')execute();if(k==='g'&&me){exeSet();fly(me.x,me.y-26,'Executions '+(save.exe?'on':'off'))}if(k==='q'&&st==='play')minimize(wins.find(w=>mx>=w.x&&mx<=w.x+w.w&&my>=w.y-TB&&my<=w.y+w.h));if(k===' '&&!grab)tryGrab();if(k==='escape'||k==='p')pause();if(k==='m')mute()}keys[k]=true});
 addEventListener('keyup',e=>{const k=e.key.toLowerCase();keys[k]=false;if(k===' '&&grab&&grab.id===undefined)grab=null});
 addEventListener('blur',()=>{for(const k in keys)keys[k]=false;pause()});document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
 $('#bm').onclick=()=>{audio();if(st==='play'||st==='clear')pause();else if(st==='dead')title()};
@@ -582,7 +627,7 @@ function checkLevels(){const out=[];for(const L of [...LV.slice(0,NL),...TUT.map
   spot('player',B[0].id,B[0].w*.4,B[0].h*.5,R);for(const e of L.e)spot(e[0],e[1],e[2],e[3],EN[e[0]].rad);for(const i of L.i)spot(i[0],i[1],i[2],i[3],8)}return out}
 touch=matchMedia('(pointer:coarse)').matches;document.body.classList.toggle('touch',touch);
 title();requestAnimationFrame(frame);
-window.forceQuit={get s(){return{st,li,me,ens,wins,doors,items,buls,run,camx,camy,scale,exit,spent,stage,grab,save}},ok,los,brief,play,LV,checkLevels,moveWin,link,TUT,next,setStage:n=>stage=n}; // hooks for automated playtests
+window.forceQuit={get s(){return{st,li,me,ens,wins,doors,items,buls,run,camx,camy,scale,exit,spent,stage,grab,save}},ok,los,brief,play,LV,checkLevels,moveWin,link,TUT,next,setStage:n=>stage=n,sizeMin,cornerAt}; // hooks for automated playtests
 }
 </script>
 </body>
