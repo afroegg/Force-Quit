@@ -47,7 +47,7 @@ last level ends in a choice. The words are in `src/js/story.js` and the messages
 
 ## Put it online
 
-Every push to `main` rebuilds the game and publishes it to GitHub Pages.
+GitHub Pages publishes `index.html` on every push to `main`. Run `node build.mjs` before you push.
 
 Upload `index.html` to any static host. Nothing else is needed. The only outside request is one Google Fonts
 link for IBM Plex Sans; without it the game uses the system font.
