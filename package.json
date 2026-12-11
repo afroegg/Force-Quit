@@ -1,0 +1,20 @@
+{
+  "name": "force-quit",
+  "version": "3.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A fast, one-hit-kill browser game where the rooms are desktop windows.",
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node --test --test-concurrency=1 \"tests/**/*.test.mjs\"",
+    "bot": "node tests/bot.mjs",
+    "format": "npx prettier@3 --write src tests build.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "prettier": {
+    "printWidth": 100,
+    "singleQuote": true
+  }
+}

@@ -1,0 +1,93 @@
+/* The bar at the bottom. */
+#bar {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 50px;
+  padding: 5px 10px;
+  background: #cfc8dc;
+  border-top: 3px solid var(--k);
+}
+#bar button {
+  min-height: 38px;
+  min-width: 44px;
+  padding: 0 10px;
+  background: var(--w);
+  border: 2px solid var(--k);
+  font-weight: 700;
+  font-size: 14px;
+}
+#bar button:hover {
+  background: #ffe23d;
+}
+.cell {
+  height: 38px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 10px;
+  background: var(--w);
+  border: 2px solid var(--k);
+  font:
+    400 24px/1 'Jersey 10',
+    monospace;
+  white-space: nowrap;
+}
+#hw {
+  min-width: 112px;
+}
+#hg {
+  flex: 1;
+  max-width: 240px;
+}
+#hg div {
+  flex: 1;
+  height: 14px;
+  border: 2px solid var(--k);
+  background: #fff;
+}
+#hg i {
+  display: block;
+  height: 100%;
+  background: #1447ff;
+  transform-origin: 0 0;
+}
+#hc {
+  margin-left: auto;
+  min-width: 58px;
+  justify-content: center;
+}
+#hc.on {
+  background: #ff2fb3;
+}
+@media (max-width: 640px) {
+  #bar {
+    gap: 5px;
+    padding: 5px;
+  }
+  #hg span,
+  #hs {
+    display: none;
+  }
+  #hg {
+    min-width: 56px;
+  }
+  .cell {
+    padding: 0 6px;
+    font-size: 20px;
+  }
+  #hw {
+    min-width: 0;
+    flex: 1;
+  }
+  #hc {
+    min-width: 40px;
+    margin-left: 0;
+  }
+  #bar button {
+    padding: 0 4px;
+    font-size: 13px;
+    flex: none;
+  }
+}

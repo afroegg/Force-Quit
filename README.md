@@ -43,7 +43,8 @@ Grades, the chosen cursor and the sound setting are saved in the browser. If sav
 ## Story
 
 Three acts of five levels. Each level cleared recovers one line of a letter, which you can read from the menu, and the
-last level ends in a choice. The words are in `src/js/story.js` and the messages in `src/js/levels.js`.
+last level ends in a choice. The words are in `src/js/data/story.js` and the
+messages in `src/js/data/levels.js`.
 
 ## Put it online
 
@@ -52,39 +53,58 @@ GitHub Pages publishes `index.html` on every push to `main`. Run `node build.mjs
 Upload `index.html` to any static host. Nothing else is needed. The only outside request is one Google Fonts
 link for IBM Plex Sans; without it the game uses the system font.
 
-## Change how it feels
+## How the code is organized
 
 Edit the files in `src/`, then run `node build.mjs` to rebuild `index.html`. Do not edit `index.html` itself.
-Search `src/js/` for the text in the last column.
 
-| Setting | Value | If it feels wrong | Where |
-|---|---|---|---|
-| Player speed | 248 px/s | Raise it if popups (158 px/s) feel unavoidable | `*248*dt` (twice on one line) |
-| How levels get harder | from easy on level 1 to hard on 15 | Flatten it if late levels feel unfair | `hardness=` |
-| Melee wind-up | 0.17 s, spinner 0.10 s | Raise it if deaths feel unfair | `e.wind=(` |
-| Slam speed | 430 px/s | Lower it if slams feel hard to trigger | `SLAM={v:430` |
-| Killing slam speed | 980 px/s | Raise it if slams dominate | `kill:980` |
-| How close a slam kills | 36 px | Lower it if slams dominate | `close:36` |
-| Time on the floor | 4.5 s, stunned 3.5 s, jiggled 3 s | Raise it for an easier game | `DOWN=` |
-| Grip cost | 0.07 per px (Hand cursor 0.035) | Raise it if players never fight by hand | `.035:.07` |
-| Resize limits, minimize time and cost | 60% to 130%, 4 s, 25 grip | | `SIZE=` |
-| Chain window | 2.6 s | Lower it if everyone gets A+ | `run.ct=2.6` |
+```
+src/
+  page.html        the page the game is built into
+  styles/          how it looks
+  js/
+    setup.js       shortcuts every file uses
+    data/          levels, enemies, weapons, cursors, the story, and the numbers that set the difficulty
+    core/          game state, building a level, saving, cheats, and main.js, which starts it all
+    world/         windows: moving, resizing, minimizing, slamming, doors, and how enemies find you
+    fight/         the player, the enemies, the bosses, bullets, executions and effects
+    ui/            menus, the bar at the bottom, tips, keyboard, mouse and touch
+    sound/         music and sound effects
+tests/
+  rules/           every rule of the game, tested with real mouse, keyboard and touch input
+  support/         what the tests share
+build.mjs          joins src/ into index.html
+```
 
-Levels are in `levels.js`, the tutorial in `tutorial.js`, and weapons, enemies and cursors in `things.js`.
+All the scripts share one scope, so any file can use a function from any other without importing it. A new file has to
+be added to the list in `build.mjs`.
+
+Short names you will meet: `e` is an enemy, `w` is a window (or a thing's width), `el` is a page element, `a` is an
+angle, `s` is an enemy's state (`idle` or `hot`), and `dt` is the seconds since the last frame.
+
+| To change | Open |
+|---|---|
+| A level | `data/levels.js` |
+| The difficulty, slams, grip, time on the floor | `data/rules.js` |
+| An enemy's speed or health | `data/enemies.js` |
+| A weapon | `data/weapons.js` |
+| What an enemy does | `fight/enemy-ai.js`, or `fight/bosses.js` |
+| The story | `data/story.js`, and the messages in `data/levels.js` |
+| Colours and layout | `styles/` |
 
 ## Tests
 
 You need Node 22 or newer and Edge or Chrome. Nothing to install. The tests run the browser hidden.
 
 ```
-node --test tests/levels.mjs    level data: overlaps, walls, counts (instant)
-node --test tests/rules.mjs     the rules, with real mouse, keyboard and touch input (10 minutes)
-node tests/bot.mjs 5            a bot plays every level 5 times (3 minutes)
-node tests/slamonly.mjs         how far slams alone get you
-node tests/perf.mjs             frame rate; run it with nothing else going on
+npm test                                              everything (about 12 minutes)
+node --test tests/levels.test.mjs                     level data only (instant)
+node --test tests/rules/03-combat.test.mjs            one group of rules
+npm run bot                                           a bot plays every level 5 times
+node tests/frame-rate.mjs                             frame rate; run it with nothing else going on
+npm run format                                        tidy the code (downloads Prettier)
 ```
 
-They use ports 9462 to 9466. Set `FQ_PORT` to change the first one, `FQ_BROWSER` to use another browser.
+They use ports from 9462 up. Set `FQ_PORT` to change the first one, `FQ_BROWSER` to use another browser.
 
 ## Playtest with people
 
@@ -101,7 +121,6 @@ The bot has perfect aim, so it cannot judge difficulty. These need people:
 
 ## Known problems
 
-- The bot beats the final boss in about 15 to 20 seconds. If people find it too easy too, raise `sys:{hp:24` in `EN`.
 - You can use up the connections and cut yourself off. The game says so, and you restart the level.
 - Touch was tested in a simulated phone, not a real one. Sound was not tested by ear. Only Edge was tested.
 

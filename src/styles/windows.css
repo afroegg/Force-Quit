@@ -1,0 +1,193 @@
+/* Windows, their floors, blocks and doors. */
+.win {
+  box-shadow:
+    0 0 0 3px var(--k),
+    9px 12px 0 3px rgba(0, 0, 0, 0.32);
+}
+.tb {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 26px;
+  background: var(--bar);
+  color: #fff;
+  font:
+    400 21px/25px 'Jersey 10',
+    monospace;
+  padding-left: 8px;
+  white-space: nowrap;
+  overflow: hidden;
+  border-bottom: 3px solid var(--k);
+}
+.tb i {
+  position: absolute;
+  right: 5px;
+  top: 4px;
+  width: 15px;
+  height: 15px;
+  background: var(--w);
+  border: 2px solid var(--k);
+}
+.tb i + i {
+  right: 24px;
+}
+.tb i:first-of-type::after {
+  content: '';
+  position: absolute;
+  inset: 1px;
+  background:
+    linear-gradient(45deg, transparent 42%, var(--k) 42% 58%, transparent 58%),
+    linear-gradient(-45deg, transparent 42%, var(--k) 42% 58%, transparent 58%);
+}
+.tb i:nth-of-type(2)::after {
+  content: '';
+  position: absolute;
+  left: 2px;
+  right: 2px;
+  bottom: 2px;
+  height: 2px;
+  background: var(--k);
+}
+.pin .tb {
+  background: repeating-linear-gradient(-45deg, var(--k) 0 8px, #453c55 8px 16px);
+}
+.pin .tb i {
+  display: none;
+}
+.hold .tb {
+  background: var(--w);
+  color: var(--k);
+}
+.warn {
+  box-shadow:
+    0 0 0 3px var(--k),
+    0 0 0 9px #ffe23d;
+}
+.warn .tb {
+  background: repeating-linear-gradient(45deg, #ffe23d 0 10px, #fff 10px 20px);
+  color: #000;
+  animation: warn 0.18s steps(2) infinite;
+}
+@keyframes warn {
+  50% {
+    background: #fff;
+    color: #000;
+  }
+}
+.fl {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 26px;
+  bottom: 0;
+  background-color: var(--f1);
+}
+.fl canvas {
+  position: absolute;
+  inset: 0;
+}
+.check {
+  background-image: conic-gradient(
+    var(--f2) 25%,
+    transparent 0 50%,
+    var(--f2) 0 75%,
+    transparent 0
+  );
+  background-size: 40px 40px;
+}
+.grid {
+  background-image:
+    linear-gradient(var(--f2) 3px, transparent 3px),
+    linear-gradient(90deg, var(--f2) 3px, transparent 3px);
+  background-size: 62px 24px;
+}
+.line {
+  background-image: linear-gradient(transparent 21px, var(--f2) 21px);
+  background-size: 100% 25px;
+}
+.dots {
+  background-image: radial-gradient(var(--f2) 5px, transparent 5.5px);
+  background-size: 24px 24px;
+}
+.diag {
+  background-image: repeating-linear-gradient(45deg, var(--f2) 0 12px, transparent 12px 24px);
+}
+.bk {
+  position: absolute;
+  background: var(--w);
+  border: 3px solid var(--k);
+  box-shadow: 0 7px 0 var(--k);
+  overflow: hidden;
+}
+.bk.btn {
+  background: var(--desk);
+}
+.bk.btn::after {
+  content: 'OK';
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font:
+    400 24px 'Jersey 10',
+    monospace;
+  color: #fff;
+}
+.bk.text {
+  background: repeating-linear-gradient(var(--w) 0 7px, #b5adc4 7px 11px);
+}
+.bk.img {
+  background:
+    linear-gradient(135deg, transparent 49%, var(--bar) 49%),
+    linear-gradient(225deg, #fff 60%, var(--desk) 60%);
+}
+.bk.bars {
+  background: repeating-linear-gradient(90deg, var(--bar) 0 9px, var(--w) 9px 15px);
+}
+.door {
+  background: var(--f1);
+  background-image: repeating-linear-gradient(45deg, #fff 0 5px, transparent 5px 10px);
+  z-index: 1;
+}
+.fl {
+  overflow: hidden;
+}
+.rz {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 24px;
+  height: 24px;
+  background: repeating-linear-gradient(-45deg, var(--k) 0 3px, var(--w) 3px 7px);
+  clip-path: polygon(100% 0, 100% 100%, 0 100%);
+}
+.squeezed .rz {
+  background: #8f86a3;
+}
+.mini {
+  box-shadow: none;
+  outline: 3px dashed var(--k);
+  outline-offset: -3px;
+}
+.mini .fl,
+.mini .rz {
+  display: none;
+}
+.mini .tb {
+  background: linear-gradient(90deg, #1447ff var(--mz, 100%), var(--k) var(--mz, 100%));
+  border: 3px solid var(--k);
+}
+.spent .tb {
+  background: #8f86a3 !important;
+  text-decoration: line-through;
+}
+.spent .fl {
+  filter: grayscale(1) brightness(0.8);
+}
+.dim .fl {
+  background: #14101c;
+}
+.dim .fl > * {
+  visibility: hidden;
+}

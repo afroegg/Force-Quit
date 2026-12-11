@@ -1,0 +1,56 @@
+/* The desk behind everything. */
+#desk {
+  position: relative;
+  flex: 1;
+  overflow: hidden;
+  background: var(--desk);
+  cursor: crosshair;
+  outline: 0;
+}
+#desk.overbar {
+  cursor: grab;
+}
+#desk.grab {
+  cursor: grabbing;
+}
+#wall {
+  position: absolute;
+  inset: -20%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  transform: rotate(-9deg);
+  pointer-events: none;
+  overflow: hidden;
+}
+#wall b {
+  font:
+    400 min(30vw, 46vh)/0.78 'Jersey 10',
+    monospace;
+  white-space: nowrap;
+  color: #000;
+  opacity: 0.09;
+  text-transform: uppercase;
+}
+#wall b:nth-child(2) {
+  margin-left: -18%;
+  color: #fff;
+  opacity: 0.16;
+}
+#world {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1280px;
+  height: 760px;
+  transform-origin: 0 0;
+}
+#world > div,
+#ents > div {
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+#desk.corner {
+  cursor: nwse-resize;
+}

@@ -1,0 +1,58 @@
+/* The basics: colours, lettering, page layout. */
+/* VOICE a loud arcade game
+   IDEA a desktop at 3 a.m.: the floor plan is a set of windows, and you can drag them
+   PICTURE the live desktop itself, every object a real HTML element, no sprites
+   COLOUR one flat lurid desk colour per level, pastel floors, black keylines, white widgets
+   TYPE Jersey 10 (bitmap system lettering) + IBM Plex Sans
+   LAYOUT desk fills the screen, taskbar is the HUD; on a phone the camera follows you */
+:root {
+  color-scheme: light;
+  --k: #14101c;
+  --desk: #0fa59a;
+  --f1: #ffc2d4;
+  --f2: #ffadc6;
+  --bar: #7a1fa2;
+  --w: #fffdf6;
+}
+* {
+  box-sizing: border-box;
+  min-width: 0;
+}
+html,
+body {
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+}
+body {
+  display: flex;
+  flex-direction: column;
+  background: var(--k);
+  color: var(--k);
+  font:
+    16px/1.45 'IBM Plex Sans',
+    system-ui,
+    sans-serif;
+  -webkit-user-select: none;
+  user-select: none;
+  touch-action: none;
+  overscroll-behavior: none;
+}
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+.px {
+  font-family: 'Jersey 10', 'Courier New', monospace;
+  font-weight: 400;
+  line-height: 0.95;
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
