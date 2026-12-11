@@ -7,4 +7,4 @@ function checkLevels(){const out=[];for(const L of [...LV.slice(0,NL),...TUT.map
   spot('player',B[0].id,B[0].w*.4,B[0].h*.5,R);for(const e of L.e)spot(e[0],e[1],e[2],e[3],EN[e[0]].rad);for(const i of L.i)spot(i[0],i[1],i[2],i[3],8)}return out}
 touch=matchMedia('(pointer:coarse)').matches;document.body.classList.toggle('touch',touch);
 title();requestAnimationFrame(frame);
-window.forceQuit={get s(){return{st,li,me,ens,wins,doors,items,buls,run,camx,camy,scale,exit,spent,stage,grab,save}},ok,los,brief,play,LV,checkLevels,moveWin,link,TUT,next,setStage:n=>stage=n,sizeMin,cornerAt}; // hooks for automated playtests
+window.forceQuit={get s(){return{st,li,me,ens,wins,doors,items,buls,run,camx,camy,scale,exit,spent,stage,grab,save}},ok,los,brief,play,LV,checkLevels,moveWin,link,TUT,next,setStage:n=>stage=n,sizeMin,cornerAt,hardness,setHardness:o=>df=o}; // hooks for automated playtests

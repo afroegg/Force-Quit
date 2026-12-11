@@ -13,7 +13,7 @@ function grab(name){ // the literal after "const name=" up to its matching brack
 }
 const LV=grab('LV'),EN=grab('EN'),WP=grab('WP');
 const TB=26,W=1280,H=760,R=13;
-const SPEC=[['Inbox',4,7],['Storefront',6,11],['Payroll',6,17],['Gallery',10,18],['Newsletter',6,17],['Captcha',7,17],['Incognito',9,17],['Downloads',8,20],['Calendar',12,22],['Quarantine',7,13],['Group chat',7,21],['Terms',7,22],['Backup',10,22],['Us',8,25],['System',6,12]];
+const SPEC=[['Inbox',4,5],['Storefront',6,7],['Payroll',6,10],['Gallery',10,13],['Newsletter',6,14],['Captcha',7,15],['Incognito',9,16],['Downloads',8,18],['Calendar',12,20],['Quarantine',7,13],['Group chat',7,21],['Terms',7,22],['Backup',10,23],['Us',8,27],['System',6,14]];
 test('fifteen levels in order',()=>assert.deepEqual(LV.map(l=>l.n),SPEC.map(s=>s[0])));
 LV.forEach((L,i)=>test(`level ${i+1} ${L.n}`,async t=>{
   const wins=L.w.map(([id,title,x,y,w,h,floor,fl='',bk=[]])=>({id,title,x,y,w,h,fl,bk})),by=Object.fromEntries(wins.map(w=>[w.id,w]));

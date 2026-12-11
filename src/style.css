@@ -144,3 +144,6 @@ button{font:inherit;color:inherit;cursor:pointer}
 .mini{box-shadow:none;outline:3px dashed var(--k);outline-offset:-3px}.mini .fl,.mini .rz{display:none}
 .mini .tb{background:linear-gradient(90deg,#1447ff var(--mz,100%),var(--k) var(--mz,100%));border:3px solid var(--k)}
 #ents>.gone{display:none}
+.act{grid-column:1/-1;font:400 24px/1 "Jersey 10",monospace;margin-top:4px}.lv .act:first-child{margin-top:0}
+.in .scrap,.page{clear:both;max-width:none;margin:14px 0 0;padding:10px 14px;background:#fff6b8;border:3px solid var(--k)}.scrap b{display:block;font:400 20px/1.1 "Jersey 10",monospace}
+.page p{margin:0 0 6px}.page p:last-child{margin:0}

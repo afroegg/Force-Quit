@@ -5,7 +5,7 @@ const el=(cls,html='',p=ents)=>{const d=document.createElement('div');d.classNam
 const put=(d,x,y,r)=>{d.style.transform=`translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`+(r===undefined?'':` rotate(${r.toFixed(2)}rad)`)};
 const win=id=>wins.find(w=>w.id===id);
 function load(i){
-  li=i;const L=LV[i],s=document.documentElement.style;me=null;['--desk','--f1','--f2','--bar'].forEach((k,n)=>s.setProperty(k,L.c[n]));
+  li=i;df=hardness(i);const L=LV[i],s=document.documentElement.style;me=null;['--desk','--f1','--f2','--bar'].forEach((k,n)=>s.setProperty(k,L.c[n]));
   $('#wall').innerHTML=`<b>${(L.n+' ').repeat(4)}</b>`.repeat(3);
   world.textContent='';wins=[];doors=[];ens=[];items=[];buls=[];debs=[];fx=[];grab=null;exit=null;auto=null;autoT=i===TI?2.5:6;bossSpawn=false;stop=0;shake=0;fire=tap=false;spent.clear();autoMv=false;
   for(const [id,t,x,y,w,h,f,fl='',bk=[]] of L.w){

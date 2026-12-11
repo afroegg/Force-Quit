@@ -38,6 +38,11 @@ Dragging uses up grip, and closing enemies gives it back.
 
 Grades, the chosen cursor and the sound setting are saved in the browser. If saving is blocked, the game still works.
 
+## Story
+
+Three acts of five levels. Each level cleared recovers one line of a letter, which you can read from the menu, and the
+last level ends in a choice. The words are in `src/js/story.js` and the messages in `src/js/levels.js`.
+
 ## Put it online
 
 Upload `index.html` to any static host. Nothing else is needed. The only outside request is one Google Fonts
@@ -51,8 +56,8 @@ Search `src/js/` for the text in the last column.
 | Setting | Value | If it feels wrong | Where |
 |---|---|---|---|
 | Player speed | 248 px/s | Raise it if popups (158 px/s) feel unavoidable | `*248*dt` (twice on one line) |
-| Enemy reaction time | 0.24 s | 0.35 s for an easier game | `e.see>.24` |
-| Melee wind-up | 0.17 s, spinner 0.10 s | Raise it if deaths feel unfair | `e.wind=e.k==='spin'?.1` |
+| How levels get harder | from easy on level 1 to hard on 15 | Flatten it if late levels feel unfair | `hardness=` |
+| Melee wind-up | 0.17 s, spinner 0.10 s | Raise it if deaths feel unfair | `e.wind=(` |
 | Slam speed | 430 px/s | Lower it if slams feel hard to trigger | `SLAM={v:430` |
 | Killing slam speed | 980 px/s | Raise it if slams dominate | `kill:980` |
 | How close a slam kills | 36 px | Lower it if slams dominate | `close:36` |

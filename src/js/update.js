@@ -20,7 +20,7 @@ function enemy(e,dt){
   if(e.w.mz>0)return;if(e.dn>0){e.dn-=dt;if(e.dn<=0){e.d.classList.remove('down','stun');e.s='hot';e.cd=.4}return}
   const live=st==='play',v=live&&l<640&&(e.s!=='idle'||l<90||abs(adiff(a,e.a))<1.05)&&los(e.x,e.y,me.x,me.y);
   if(e.s==='idle'){
-    if(v){e.see+=dt;if(e.see>.24)wake(e)}else e.see=max(0,e.see-dt);
+    if(v){e.see+=dt;if(e.see>df.react)wake(e)}else e.see=max(0,e.see-dt);
     if(e.walk){if(!step(e,cos(e.ta)*52*dt,sin(e.ta)*52*dt,q.rad+3)||rnd()<dt*.35)e.ta+=PI/2+rnd()*PI}else if(li!==TI&&rnd()<dt*.5)e.ta=e.ta+(rnd()-.5)*2.6;
     e.a+=clamp(adiff(e.ta,e.a),-3*dt,3*dt);return}
   if(!live)return;
@@ -29,11 +29,11 @@ function enemy(e,dt){
   if(e.k==='sys'){if(e.hp<=12&&!bossSpawn){bossSpawn=true;for(const [x,y] of [[40,60],[380,60],[210,350]]){const n=addE('spin',e.w,e.w.x+x,e.w.y+y);wake(n)}fly(e.x,e.y-60,'Retrying')}
     if(v&&e.cd<=0){e.n=(e.n||0)+1;sfx('toast');if(e.n%3===0){const o=rnd();for(let i=0;i<12;i++)shot(e.x,e.y,o+i*PI/6,250,0,4);e.cd=e.hp<=12?1.05:1.5}else{for(const o of [-.22,0,.22])shot(e.x+cos(a)*40,e.y+sin(a)*40,a+o,330,0,4,'',e.x,e.y);e.cd=e.hp<=12?.65:.95}}return}
   if(e.k==='av'){if(!v){e.ph=0;e.cd=max(e.cd,.4);return}e.ph=(e.ph||0)+dt;const c=e.ph%4.4;if(c<2.8&&e.cd<=0){e.sp=(e.sp||0)+.43;for(let i=0,n=e.hp<=8?3:2;i<n;i++){const o=e.sp+i*2*PI/n;shot(e.x+cos(o)*46,e.y+sin(o)*46,o,215,0,4,'',e.x,e.y)}e.cd=.15;sfx('tick')}return}
-  if(e.k==='toast'){if(v&&l<520){if(e.cd<=0){shot(e.x+cos(e.a)*20,e.y+sin(e.a)*20,e.a+(rnd()-.5)*.1,430,0,3,'',e.x,e.y);e.cd=.72+rnd()*.35;sfx('toast')}if(l>210&&e.cd<.4)step(e,cos(a)*50*dt,sin(a)*50*dt,12);else if(l<130)step(e,-cos(a)*60*dt,-sin(a)*60*dt,12);return}e.cd=max(e.cd,.3)}
+  if(e.k==='toast'){if(v&&l<520){if(e.cd<=0){shot(e.x+cos(e.a)*20,e.y+sin(e.a)*20,e.a+(rnd()-.5)*.1,430,0,3,'',e.x,e.y);e.cd=(.72+rnd()*.35)*df.fire;sfx('toast')}if(l>210&&e.cd<.4)step(e,cos(a)*50*dt,sin(a)*50*dt,12);else if(l<130)step(e,-cos(a)*60*dt,-sin(a)*60*dt,12);return}e.cd=max(e.cd,.3)}
   else if(e.wind>0){e.wind-=dt;if(e.wind<=0){if(l<q.rad+30&&v)die(a);e.cd=.35}return}
-  else if(v&&l<q.rad+20&&e.cd<=0){e.wind=e.k==='spin'?.1:e.k==='capt'?.28:.17;return}
+  else if(v&&l<q.rad+20&&e.cd<=0){e.wind=(e.k==='spin'?.1:e.k==='capt'?.28:.17)*df.wind;return}
   let tx=me.x,ty=me.y;if(!(v&&los(e.x,e.y,me.x,me.y,13))){const t=follow(e);if(!t)return;[tx,ty]=t;if(!v)e.a+=clamp(adiff(atan2(ty-e.y,tx-e.x),e.a),-8*dt,8*dt)}
-  const t=atan2(ty-e.y,tx-e.x);if(l>q.rad+10)step(e,cos(t)*q.v*dt,sin(t)*q.v*dt,12);
+  const t=atan2(ty-e.y,tx-e.x);if(l>q.rad+10)step(e,cos(t)*q.v*df.v*dt,sin(t)*q.v*df.v*dt,12);
   for(const o of ens)if(o!==e){const ox=e.x-o.x,oy=e.y-o.y,ol=hypot(ox,oy)||1,m=(q.rad+EN[o.k].rad)*.85;if(ol<m)step(e,ox/ol*70*dt,oy/ol*70*dt,12)}}
 function update(dt){
   T+=dt;const on=st==='play'||st==='clear';

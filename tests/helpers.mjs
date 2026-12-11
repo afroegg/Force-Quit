@@ -7,10 +7,12 @@ export let b;
 export const setup=async()=>{b=await launch({port:+(process.env.FQ_RULES_PORT||9462),width:1400,height:860});await boot()};
 export const boot=async()=>{await b.nav();await b.ev(BRAIN)};
 export const near=(v,want,tol,msg='')=>assert.ok(Math.abs(v-want)<=tol,`${msg} expected ${want} +-${tol}, got ${v}`);
+export const NEUTRAL=`forceQuit.setHardness({react:.24,v:1,wind:1,fire:1,bul:1})`; // the base rules, before a level makes them easier or harder
 export const LEVEL={popup:0,toast:0,spin:1,modal:2,sys:14,fork:4,capt:5,av:9};
 // arrange a level: keep only the named windows [x,y,w,h,keepBlocks], enemies [kind,window,x,y,props] and items
 export async function scene(li,{wins={home:[60,120,700,420]},ens=[],items=[],me,god=false}={}){
   await b.start(li);
+  await b.ev(NEUTRAL);
   await b.call(c=>{const f=forceQuit,s=f.s,by=id=>s.wins.find(w=>w.id===id);
     for(const w of [...s.wins]){const g=c.wins[w.id];if(!g){w.d.remove();s.wins.splice(s.wins.indexOf(w),1);continue}
       [w.x,w.y,w.w,w.h]=g;w.w0=w.w;w.h0=w.h;w.d.style.width=w.w+'px';w.d.style.height=w.h+26+'px';if(!g[4]){for(const k of w.d.querySelectorAll('.bk'))k.remove();w.bk=[]}}

@@ -21,7 +21,7 @@ function kill(e,how,a){const i=ens.indexOf(e);if(i<0)return;ens.splice(i,1);e.d.
 function die(a){if(st!=='play'||cheat.god)return;if(me.sh){me.sh=false;me.inv=1;shake=12;sfx('slam');fly(me.x,me.y-24,'Retrying');return}if(me.inv>0)return;
   st='dead';me.d.style.display='none';shards(me,a,16);stain(me.w,me.x,me.y,a);shake=16;sfx('die');grab=null;music.mode=0;
   $('#dead').style.display='block';$('#deadt').textContent=(touch?'Tap':'Click or press R')+' to restart. '+['Unsaved changes were lost.','It happens to every cursor.','They got the last word.','You stood still.','Try moving the wall.','Executions take time. They noticed.'][rnd()*6|0]}
-function shot(x,y,a,v,mine,life=2,k='',ox=x,oy=y){const l=hypot(x-ox,y-oy);for(let q=2;q<l;q+=2)if(!ok(ox+(x-ox)*q/l,oy+(y-oy)*q/l,2))return; // muzzle is through a wall
+function shot(x,y,a,v,mine,life=2,k='',ox=x,oy=y){if(!mine)v*=df.bul;const l=hypot(x-ox,y-oy);for(let q=2;q<l;q+=2)if(!ok(ox+(x-ox)*q/l,oy+(y-oy)*q/l,2))return; // muzzle is through a wall
   buls.push({x,y,a,vx:cos(a)*v,vy:sin(a)*v,mine,k,t:life,d:el(mine?'bul':'bad')})}
 function attack(){const q=WP[me.wp];if(me.cd>0)return;
   if(q.gun){if(me.am<=0){sfx('dry');me.cd=.25;if(me.emptyTip!==1){me.emptyTip=1;fly(me.x,me.y-26,'Empty. Throw it')}return}
