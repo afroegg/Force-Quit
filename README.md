@@ -7,6 +7,8 @@ The finished game is one file, `index.html`: no libraries, no image or sound fil
 
 ## Play
 
+**Play it now: https://afroegg.github.io/Force-Quit/**
+
 Open `index.html` in a browser (Edge, Chrome, Firefox or Safari).
 
 | Do this | With mouse and keyboard | On a phone |
@@ -44,6 +46,8 @@ Three acts of five levels. Each level cleared recovers one line of a letter, whi
 last level ends in a choice. The words are in `src/js/story.js` and the messages in `src/js/levels.js`.
 
 ## Put it online
+
+Every push to `main` rebuilds the game and publishes it to GitHub Pages.
 
 Upload `index.html` to any static host. Nothing else is needed. The only outside request is one Google Fonts
 link for IBM Plex Sans; without it the game uses the system font.
