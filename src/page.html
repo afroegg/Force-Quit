@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Force Quit</title>
+<meta name="claude:search" content="A fast top-down action browser game played as a mouse cursor, where rooms are desktop windows and enemies are popups, notifications, dialogs and loading spinners. One hit kills, restarts are instant, and the player drags windows together to open doors and slam enemies. Bright pop colours, synth music, a tutorial, fifteen levels, letter grades. Similar to Hotline Miami and other top-down twitch shooters.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600;700&display=swap" media="print" onload="this.media='all'">
+<style>
+<!--CSS--></style>
+</head>
+<body>
+<main id="desk" tabindex="0" aria-label="Game desktop">
+<div id="wall"></div>
+<div id="world"></div>
+<div id="tip" role="status"></div>
+<div id="dead"><b class="px">Not responding</b><span id="deadt"></span></div>
+<div class="stick" id="s1"><i></i></div><div class="stick" id="s2"><i></i></div>
+<button id="tbtn">Pick up / throw</button><button id="xbtn">Execute</button>
+<div id="dlg" role="dialog" aria-modal="true" aria-label="Force Quit"></div>
+<div id="cheats"><button id="ch-god" hidden></button><button id="ch-all" hidden></button></div>
+</main>
+<footer id="bar">
+<button id="bm">Menu</button>
+<div class="cell" id="hw" title="Weapon">Click</div>
+<div class="cell" id="hg" title="Grip: spent by dragging windows, refilled by closing things"><span>Grip</span><div><i></i></div></div>
+<div class="cell" id="hl" title="Open processes">0 open</div>
+<div class="cell" id="hc" title="Chain">x0</div>
+<div class="cell" id="hs" title="Score">0</div>
+<button id="bs" aria-pressed="true">Sound</button>
+</footer>
+<script>
+<!--JS--></script>
+</body>
+</html>
